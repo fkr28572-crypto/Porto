@@ -3,503 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fadli Kurnia Ramadhan — Portfolio</title>
+<title>Fadli Kurnia Ramadhan, S.Si. — GIS, Remote Sensing &amp; AI Portfolio</title>
+<meta name="description" content="Portofolio resmi Fadli Kurnia Ramadhan, S.Si. — Fresh Graduate Sistem Informasi Kelautan UPI (IPK 3,93 / 3,5 Tahun). GIS &amp; Remote Sensing, Geospatial AI, Data Analytics, WebGIS, 3 HKI Kemenkum RI &amp; 3 Publikasi Ilmiah.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-/* ======================================================
-   RESET & ROOT
-====================================================== */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:hidden}
-:root{
-  --w:#FAFAF7; --cr:#F2EDE5; --r:#B91C1C; --r2:#DC2626;
-  --rg:rgba(185,28,28,0.12); --rl:rgba(185,28,28,0.25);
-  --dk:#0F0A08; --ink:#1C1410; --mid:#4A3F38; --mu:#8A7F78;
-  --bd:#DDD6CC;
-  --fd:'Cormorant Garamond',serif;
-  --fb:'DM Mono',monospace;
-}
-body{background:var(--w);color:var(--ink);font-family:var(--fb);font-size:13px;line-height:1.7;overflow-x:hidden;cursor:none;}
-
-/* ======================================================
-   NOISE TEXTURE
-====================================================== */
-body::after{
-  content:'';position:fixed;inset:0;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity:.022;pointer-events:none;z-index:9000;
-}
-
-/* ======================================================
-   KEYFRAMES
-====================================================== */
-@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
-@keyframes heroNameIn{from{opacity:0;transform:translateY(110%) skewY(3deg)}to{opacity:1;transform:translateY(0) skewY(0deg)}}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.18}}
-@keyframes lineGlow{0%,100%{opacity:.15;transform:scaleY(.7)}50%{opacity:.9;transform:scaleY(1)}}
-@keyframes marqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes scrollPulse{0%{transform:scaleY(0);opacity:0;transform-origin:top}50%{opacity:1}100%{transform:scaleY(1);opacity:0;transform-origin:bottom}}
-@keyframes morphRotate{0%{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.08)}100%{transform:rotate(360deg) scale(1)}}
-@keyframes morphPulse{0%,100%{opacity:.08;transform:scale(1)}50%{opacity:.14;transform:scale(1.04)}}
-@keyframes floatBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-@keyframes certReveal{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes certGlow{0%,100%{box-shadow:0 0 0 0 rgba(185,28,28,0)}50%{box-shadow:0 0 32px 4px rgba(185,28,28,.15)}}
-@keyframes badgePop{0%{transform:scale(0) rotate(-12deg);opacity:0}70%{transform:scale(1.1) rotate(3deg)}100%{transform:scale(1) rotate(0deg);opacity:1}}
-@keyframes scanLine{0%{top:0}100%{top:100%}}
-@keyframes modalFadeIn{from{opacity:0}to{opacity:1}}
-@keyframes modalZoom{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
-
-/* ======================================================
-   LIGHTBOX MODAL
-====================================================== */
-.lightbox-modal{position:fixed;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:10000;display:flex;align-items:center;justify-content:center;animation:modalFadeIn .3s;padding:2rem;}
-.lightbox-modal.active{opacity:1;visibility:visible;}
-.lightbox-content{position:relative;max-width:90vw;max-height:90vh;animation:modalZoom .4s cubic-bezier(.16,1,.3,1);}
-.lightbox-img{width:100%;height:auto;max-height:85vh;object-fit:contain;border-radius:12px;display:block;}
-.lightbox-close{position:absolute;top:-50px;right:0;width:44px;height:44px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;cursor:pointer;transition:all .3s;font-weight:300;line-height:1;}
-.lightbox-close:hover{background:rgba(255,255,255,.2);border-color:#fff;transform:rotate(90deg);}
-.lightbox-info{position:absolute;bottom:-50px;left:0;right:0;text-align:center;color:rgba(255,255,255,.7);font-size:12px;letter-spacing:.1em;}
-.gallery-img,.cert-clickable,.cert-img img{cursor:pointer;transition:opacity .2s;}
-.gallery-img:hover,.cert-clickable:hover,.cert-img img:hover{opacity:.95;}
-@keyframes pulseRing{0%{transform:translate(-50%,-50%) scale(1);opacity:.6}100%{transform:translate(-50%,-50%) scale(2.2);opacity:0}}
-
-/* Scroll reveal */
-.reveal{opacity:0;transform:translateY(28px) scale(.99);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1);}
-.reveal.vis{opacity:1;transform:translateY(0) scale(1);}
-.reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}.reveal-d3{transition-delay:.3s}
-
-/* ======================================================
-   CUSTOM CURSOR
-====================================================== */
-#cur{position:fixed;pointer-events:none;z-index:9999;}
-#cur-inner{width:10px;height:10px;background:var(--r);border-radius:50%;transform:translate(-50%,-50%);transition:transform .12s,width .25s,height .25s;}
-#cur-outer{position:fixed;pointer-events:none;z-index:9998;width:38px;height:38px;border:1.5px solid var(--r);border-radius:50%;transform:translate(-50%,-50%);transition:width .35s,height .35s,opacity .35s,border-color .35s;opacity:.35;}
-.cur-trail{position:fixed;pointer-events:none;z-index:9996;border-radius:50%;background:var(--r);transform:translate(-50%,-50%);}
-
-/* ======================================================
-   NAV
-====================================================== */
-nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:0 3rem;height:70px;display:flex;align-items:center;justify-content:space-between;transition:background .5s,border-color .5s;}
-nav.scrolled{background:rgba(250,250,247,.93);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd);}
-.logo{font-family:var(--fd);font-weight:700;font-size:1.5rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:6px;letter-spacing:.01em;}
-.logo-dot{color:var(--r);}
-.nav-links{display:flex;gap:2.5rem;list-style:none;align-items:center;}
-.nav-links a{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);text-decoration:none;transition:color .2s;position:relative;}
-.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--r);transition:width .3s;}
-.nav-links a:hover{color:var(--r);}
-.nav-links a:hover::after{width:100%;}
-.nav-hire{padding:.45rem 1.2rem;background:var(--r)!important;color:#fff!important;font-size:10px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:background .2s!important;}
-.nav-hire:hover{background:var(--r2)!important;}
-.nav-hire::after{display:none!important;}
-.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none;padding:4px;}
-.hamburger span{display:block;width:22px;height:1.5px;background:var(--ink);transition:.3s;}
-.mob-overlay{display:none;position:fixed;inset:0;z-index:450;background:var(--w);flex-direction:column;justify-content:center;align-items:center;gap:2.5rem;}
-.mob-overlay.open{display:flex;}
-.mob-overlay a{font-family:var(--fd);font-size:3rem;font-weight:600;color:var(--ink);text-decoration:none;transition:color .2s;}
-.mob-overlay a:hover{color:var(--r);}
-.mob-x{position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;font-size:2rem;cursor:none;color:var(--ink);}
-
-/* ======================================================
-   HERO
-====================================================== */
-#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;background:var(--dk);}
-.hero-left{display:flex;flex-direction:column;justify-content:center;padding:120px 4rem 80px 5rem;position:relative;z-index:2;}
-.hero-lines{position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,var(--r),transparent);animation:lineGlow 3s ease-in-out infinite;}
-.hero-lines::after{content:'';position:absolute;left:2rem;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,rgba(185,28,28,.15),transparent);animation:lineGlow 3s ease-in-out 1.5s infinite;}
-.hero-pre{display:flex;align-items:center;gap:.8rem;margin-bottom:2.5rem;opacity:0;animation:fadeUp .5s .2s forwards;}
-.hero-pre-line{width:32px;height:1px;background:var(--r);}
-.hero-pre-text{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:rgba(250,250,247,.4);}
-.hero-pre-badge{padding:.2rem .8rem;border:1px solid rgba(185,28,28,.45);color:var(--r);font-size:10px;letter-spacing:.15em;text-transform:uppercase;position:relative;overflow:hidden;}
-.hero-pre-badge::before{content:'';position:absolute;inset:0;background:rgba(185,28,28,.08);animation:blink 2s infinite;}
-.hero-name{font-family:var(--fd);font-weight:700;line-height:.88;letter-spacing:-.02em;color:var(--w);margin-bottom:2rem;}
-.hero-name .line{display:block;overflow:hidden;}
-.hero-name .inner{display:block;transform:translateY(110%) skewY(3deg);opacity:0;}
-.hero-role-row{display:flex;align-items:center;gap:1.2rem;margin-bottom:2.5rem;opacity:0;animation:fadeUp .6s 1.4s forwards;}
-.hero-role-pill{display:inline-flex;align-items:center;gap:.6rem;padding:.55rem 1.3rem;background:rgba(185,28,28,.12);border:1px solid rgba(185,28,28,.35);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:rgba(230,190,190,1);}
-.hero-role-pill::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--r);animation:blink 1.5s infinite;}
-.hero-role-divider{width:1px;height:24px;background:rgba(255,255,255,.08);}
-.hero-role-univ{font-size:11px;color:rgba(250,250,247,.3);letter-spacing:.08em;}
-.hero-tagline{font-family:var(--fd);font-style:italic;font-size:clamp(1.1rem,1.8vw,1.5rem);color:rgba(250,250,247,.5);line-height:1.65;max-width:440px;margin-bottom:3rem;opacity:0;animation:fadeUp .6s 1.6s forwards;}
-.hero-tagline em{color:rgba(250,250,247,.82);font-style:normal;}
-.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .6s 1.9s forwards;}
-.btn-r{padding:.85rem 2rem;background:var(--r);color:#fff;font-size:10px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:background .2s,transform .15s;display:inline-flex;align-items:center;gap:.7rem;position:relative;overflow:hidden;}
-.btn-r::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.08);transform:translateX(-100%) skewX(-15deg);transition:transform .4s;}
-.btn-r:hover::after{transform:translateX(150%) skewX(-15deg);}
-.btn-r:hover{background:var(--r2);}
-.btn-g{padding:.85rem 2rem;border:1px solid rgba(250,250,247,.18);color:rgba(250,250,247,.65);font-size:10px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:border-color .2s,color .2s;display:inline-flex;align-items:center;gap:.7rem;}
-.btn-g:hover{border-color:rgba(250,250,247,.55);color:var(--w);}
-.hero-stats{display:flex;gap:3rem;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.06);opacity:0;animation:fadeUp .6s 2.1s forwards;}
-.hs-num{font-family:var(--fd);font-size:2.5rem;font-weight:600;color:var(--r);line-height:1;}
-.hs-lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(250,250,247,.28);margin-top:.3rem;}
-.hero-right{position:relative;overflow:hidden;}
-.hero-photo{position:absolute;inset:0;background:url('FADLI.jpeg') center top/cover no-repeat;transition:transform .8s ease;}
-.hero-right::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(to right,var(--dk) 0%,transparent 38%);}
-.hero-right::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(to top,var(--dk) 0%,transparent 32%);}
-.photo-tint{position:absolute;inset:0;z-index:2;background:rgba(185,28,28,.1);mix-blend-mode:multiply;}
-.photo-frame{position:absolute;right:2rem;top:100px;z-index:3;width:calc(100% - 3rem);height:calc(100% - 140px);border:1px solid rgba(185,28,28,.2);pointer-events:none;}
-.photo-scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,rgba(185,28,28,.4),transparent);z-index:4;animation:scanLine 4s ease-in-out infinite;}
-.photo-badge{position:absolute;bottom:3rem;right:2.5rem;z-index:5;background:rgba(250,250,247,.96);padding:1rem 1.5rem;display:flex;flex-direction:column;gap:.3rem;border-left:3px solid var(--r);opacity:0;animation:badgePop .6s 2.3s cubic-bezier(.34,1.56,.64,1) forwards;}
-.pb-num{font-family:var(--fd);font-size:2rem;font-weight:700;color:var(--r);line-height:1;}
-.pb-lbl{font-size:10px;letter-spacing:.12em;color:var(--mid);}
-.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:.6rem;opacity:0;animation:fadeUp .5s 2.5s forwards;}
-.hs-line{width:1px;height:48px;position:relative;overflow:hidden;background:rgba(185,28,28,.15);}
-.hs-line::after{content:'';position:absolute;top:0;left:0;right:0;height:100%;background:var(--r);animation:scrollPulse 2s ease-in-out infinite;}
-.hs-txt{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:rgba(250,250,247,.2);}
-.hero-morph-bg{position:absolute;right:-10%;top:50%;z-index:0;transform:translateY(-50%);width:55vw;max-width:700px;pointer-events:none;}
-.hero-morph-bg svg{width:100%;height:auto;display:block;animation:floatBob 8s ease-in-out infinite;}
-
-/* ======================================================
-   MARQUEE BAND
-====================================================== */
-.marquee-band{background:var(--r);overflow:hidden;padding:.75rem 0;white-space:nowrap;}
-.marquee-track{display:inline-flex;animation:marqueeScroll 24s linear infinite;}
-.marquee-track span{font-family:var(--fd);font-size:1.1rem;font-style:italic;color:rgba(250,250,247,.9);padding:0 2.5rem;letter-spacing:.05em;}
-.marquee-track .dot{color:rgba(250,250,247,.35);padding:0;}
-
-/* ======================================================
-   SECTION BASE
-====================================================== */
-section{padding:9rem 5rem;position:relative;}
-.sec-eyebrow{display:flex;align-items:center;gap:.8rem;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--r);margin-bottom:1.2rem;}
-.sec-eyebrow::before{content:'';width:28px;height:1px;background:var(--r);}
-.sec-title{font-family:var(--fd);font-weight:700;font-size:clamp(3rem,6vw,5.5rem);line-height:.92;letter-spacing:-.015em;margin-bottom:4rem;color:var(--ink);position:relative;display:inline-block;}
-.sec-title::after{content:'';position:absolute;bottom:-8px;left:0;width:60%;height:4px;background:linear-gradient(to right,var(--r),transparent);border-radius:2px;}
-.sec-title span{color:var(--r);font-style:italic;}
-
-/* ======================================================
-   ABOUT
-====================================================== */
-#about{background:var(--cr);}
-.about-layout{display:grid;grid-template-columns:380px 1fr;gap:5rem;align-items:start;}
-.about-photo-col{position:relative;}
-.about-photo-wrap{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;}
-.about-photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;filter:grayscale(15%);transition:filter .5s;}
-.about-photo-wrap:hover img{filter:grayscale(0%);}
-.corner{position:absolute;width:28px;height:28px;}
-.corner-tl{top:-8px;left:-8px;border-top:2px solid var(--r);border-left:2px solid var(--r);}
-.corner-br{bottom:-8px;right:-8px;border-bottom:2px solid var(--r);border-right:2px solid var(--r);}
-.photo-stat{position:absolute;bottom:-1.5rem;right:-1.5rem;background:var(--r);color:#fff;padding:1rem 1.3rem;}
-.ps-num{font-family:var(--fd);font-size:2.8rem;font-weight:700;line-height:1;}
-.ps-lbl{font-size:10px;letter-spacing:.1em;opacity:.8;margin-top:.2rem;}
-.sidebar-info{margin-top:1.8rem;border:1px solid var(--bd);overflow:hidden;}
-.si-item{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.65rem 1rem;border-bottom:1px solid var(--bd);font-size:11.5px;}
-.si-item:last-child{border-bottom:none;}
-.si-label{color:var(--mu);letter-spacing:.06em;white-space:nowrap;flex-shrink:0;}
-.si-val{color:var(--ink);text-align:right;font-weight:500;}
-.si-val-accent{color:var(--r);font-weight:600;}
-.si-open{display:flex;align-items:center;gap:.4rem;color:#16a34a;}
-.si-dot{width:6px;height:6px;border-radius:50%;background:#16a34a;animation:blink 1.5s infinite;flex-shrink:0;}
-.sidebar-links{margin-top:1rem;display:flex;flex-direction:column;gap:.3rem;}
-.sl-link{display:flex;align-items:center;gap:.6rem;color:var(--mu);font-size:11px;text-decoration:none;padding:.4rem .6rem;transition:color .2s,background .2s,padding-left .2s;letter-spacing:.04em;}
-.sl-link:hover{color:var(--r);background:var(--rg);padding-left:1rem;}
-.about-bio{font-family:var(--fd);font-size:clamp(1.1rem,1.5vw,1.35rem);color:var(--mid);line-height:1.9;margin-bottom:2.5rem;}
-.about-bio p+p{margin-top:1.2rem;}
-.about-bio strong{color:var(--r);font-weight:600;}
-.about-divider{width:100%;height:1px;background:linear-gradient(to right,var(--r),var(--bd),transparent);margin:2.5rem 0;}
-.about-values{display:flex;flex-wrap:wrap;gap:.5rem 2rem;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--mu);margin-bottom:3rem;}
-.about-values strong{color:var(--ink);}
-.exp-title{font-family:var(--fd);font-size:1.5rem;font-weight:600;color:var(--ink);margin-bottom:1.5rem;}
-.exp-list{list-style:none;}
-.exp-item{display:grid;grid-template-columns:auto 1fr;gap:0 1.5rem;padding-bottom:1.8rem;margin-bottom:1.8rem;border-bottom:1px solid var(--bd);position:relative;}
-.exp-item:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0;}
-.exp-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--r);background:var(--cr);margin-top:6px;flex-shrink:0;position:relative;z-index:1;transition:background .3s;}
-.exp-item:hover .exp-dot{background:var(--r);}
-.exp-item::before{content:'';position:absolute;left:4px;top:16px;bottom:-1.8rem;width:1px;background:var(--bd);z-index:0;}
-.exp-item:last-child::before{display:none;}
-.exp-role{font-family:var(--fd);font-size:1.15rem;font-weight:600;color:var(--ink);line-height:1.2;margin-bottom:.2rem;}
-.exp-company{color:var(--r);font-size:11px;letter-spacing:.08em;margin-bottom:.4rem;}
-.exp-period{font-size:10px;color:var(--mu);letter-spacing:.08em;margin-bottom:.6rem;}
-.exp-desc{font-size:13.5px;color:var(--mid);line-height:1.8;}
-
-/* ======================================================
-   SKILLS
-====================================================== */
-#skills{background:var(--w);}
-.skills-layout{display:flex;flex-direction:column;gap:3.5rem;}
-.skill-cats{display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:2rem;}
-.sk-cat-head{font-family:var(--fd);font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:1.2rem;display:flex;align-items:center;gap:.8rem;position:relative;}
-.sk-cat-head svg{color:var(--r);flex-shrink:0;width:20px;height:20px;transition:transform .3s;}
-.sk-cat:hover .sk-cat-head svg{transform:rotate(12deg) scale(1.1);}
-.sk-tags{display:flex;flex-wrap:wrap;gap:.5rem;}
-.sk-tag{padding:.5rem 1.3rem;border:1.5px solid var(--bd);font-size:12px;color:var(--mid);transition:all .3s cubic-bezier(.16,1,.3,1);cursor:default;background:var(--w);border-radius:6px;font-weight:500;position:relative;overflow:hidden;}
-.sk-tag::before{content:'';position:absolute;inset:0;background:var(--rg);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
-.sk-tag:hover{border-color:var(--r);color:var(--r);background:var(--w);box-shadow:0 12px 32px var(--rg);transform:translateY(-4px);z-index:1;}
-.sk-tag:hover::before{transform:scaleX(1);}
-
-/* CERTIFICATION CARDS */
-.cert-block{margin-bottom:2.5rem;}
-.cert-title{font-family:var(--fd);font-size:1.5rem;font-weight:700;color:var(--ink);margin-bottom:1.5rem;padding-bottom:.7rem;border-bottom:3px solid var(--r);display:flex;align-items:center;gap:.8rem;position:relative;}
-.cert-title::before{content:'';display:inline-block;width:28px;height:28px;background:rgba(185,28,28,.08);border-radius:6px;transition:all .3s;}
-.cert-title:hover::before{background:rgba(185,28,28,.12);transform:scale(1.05);}
-.cert-cards{display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:1.2rem;}
-.cert-card{
-  display:flex;flex-direction:column;
-  border:1.5px solid var(--bd);overflow:hidden;border-radius:8px;
-  transition:all .3s cubic-bezier(.16,1,.3,1);
-  position:relative;
-  background:var(--w);
-}
-.cert-card:hover{border-color:var(--r);box-shadow:0 20px 60px var(--rg);transform:translateY(-10px);}
-.cert-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 0%,rgba(185,28,28,.05) 50%,transparent 100%);transform:translateX(-100%);transition:transform .6s;}
-.cert-card:hover::before{transform:translateX(100%);}
-.cert-img{
-  width:100%;height:140px;
-  position:relative;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;background:linear-gradient(135deg,var(--cr),rgba(185,28,28,.06));
-  border-bottom:1px solid var(--bd);
-}
-.cert-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.16,1,.3,1);}
-.cert-card:hover .cert-img img{transform:scale(1.08) rotate(1deg);}
-.cert-img-placeholder{
-  width:100%;height:160px;
-  background:linear-gradient(135deg,var(--cr),rgba(185,28,28,.08));
-  display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;
-}
-.cert-body{padding:1rem;display:flex;flex-direction:column;flex-grow:1;justify-content:space-between;}
-.cert-badge{display:inline-flex;align-items:center;gap:.4rem;font-size:7.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--r);margin-bottom:.4rem;font-weight:700;}
-.cert-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--r);}
-.cert-name{font-family:var(--fd);font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.2rem;line-height:1.2;}
-.cert-level{font-size:10px;color:var(--mu);letter-spacing:.04em;margin-bottom:.3rem;}
-.cert-year{font-size:9px;color:var(--r);margin-top:auto;letter-spacing:.04em;font-weight:500;}
-
-/* AWARDS */
-.award-list{display:flex;flex-direction:column;gap:.2rem;}
-.award-item{display:flex;align-items:flex-start;gap:1.2rem;padding:1.2rem;border:1px solid var(--bd);transition:all .3s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden;background:var(--w);}
-.award-item:last-child{border-bottom:1px solid var(--bd);}
-.award-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--r);transform:scaleY(0);transform-origin:bottom;transition:transform .3s;}
-.award-item:hover::before{transform:scaleY(1);}
-.award-item:hover{border-color:var(--r);background:var(--rg);padding-left:1.5rem;box-shadow:0 8px 20px var(--rg);}
-.award-icon-box{width:40px;height:40px;border:1.5px solid var(--r);background:var(--rg);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--r);transition:all .3s;border-radius:8px;font-weight:600;}
-.award-item:hover .award-icon-box{background:var(--r);color:#fff;transform:scale(1.1);}
-.aw-name{font-size:13.5px;color:var(--ink);font-weight:600;margin-bottom:.3rem;}
-.aw-sub{font-size:11px;color:var(--mu);letter-spacing:.04em;}
-
-/* ======================================================
-   PROJECTS
-====================================================== */
-#projects{background:var(--cr);}
-.proj-tabs-wrap{display:flex;gap:.5rem;overflow-x:auto;border-bottom:2px solid var(--bd);margin-bottom:4rem;scrollbar-width:none;flex-wrap:wrap;}
-.proj-tabs-wrap::-webkit-scrollbar{display:none;}
-.ptab{padding:1rem 1.8rem;font-family:var(--fb);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--mu);background:var(--w);border:1.5px solid var(--bd);border-bottom:none;cursor:pointer;white-space:nowrap;transition:all .3s cubic-bezier(.16,1,.3,1);border-radius:12px 12px 0 0;position:relative;margin-bottom:-2px;}
-.ptab.on{color:var(--w);background:var(--r);border-color:var(--r);box-shadow:0 -8px 20px var(--rg);}
-.ptab:hover{color:var(--r);border-color:var(--r);background:rgba(185,28,28,.05);}
-.ppanel{display:none;}.ppanel.on{display:block;animation:fadeUp .5s cubic-bezier(.16,1,.3,1);}
-.proj-meta{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:start;margin-bottom:3.5rem;padding-bottom:2.5rem;border-bottom:2px solid var(--bd);}
-.proj-cat{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--r);margin-bottom:.8rem;font-weight:700;}
-.proj-h{font-family:var(--fd);font-weight:700;font-size:clamp(1.8rem,3vw,3rem);line-height:1.1;color:var(--ink);margin-bottom:1.5rem;}
-.proj-p{font-family:var(--fd);font-size:1.15rem;color:var(--mid);line-height:1.9;max-width:580px;margin-bottom:1.8rem;}
-.proj-stack{display:flex;flex-wrap:wrap;gap:.6rem;}
-.ptag{padding:.35rem 1rem;background:var(--r);color:#fff;font-size:9px;letter-spacing:.15em;text-transform:uppercase;border-radius:4px;font-weight:600;transition:all .3s;cursor:default;}
-.ptag:hover{background:var(--r2);transform:translateY(-2px);box-shadow:0 8px 20px var(--rg);}
-.proj-dt{font-size:11px;color:var(--mu);letter-spacing:.08em;text-align:right;white-space:nowrap;margin-top:.5rem;font-weight:600;padding:1rem;background:var(--rg);border-radius:6px;}
-.proj-links{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;margin-top:1.8rem;}
-.proj-link-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.6rem;background:var(--r);color:#fff;font-size:10px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:all .3s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden;border-radius:4px;font-weight:600;}
-.proj-link-btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.12);transform:translateX(-100%) skewX(-15deg);transition:transform .4s;}
-.proj-link-btn:hover::after{transform:translateX(150%) skewX(-15deg);}
-.proj-link-btn:hover{background:var(--r2);transform:translateY(-3px);box-shadow:0 12px 32px var(--rg);}
-.proj-link-btn.secondary{background:transparent;border:1.5px solid var(--r);color:var(--r);border-radius:4px;}
-.proj-link-btn.secondary:hover{background:var(--rg);border-color:var(--r2);color:var(--r2);}
-.proj-link-placeholder{opacity:.38;cursor:not-allowed;pointer-events:none;}
-.proj-link-note{font-size:11px;color:var(--mu);font-style:italic;}
-
-/* Gallery */
-.gallery{display:grid;gap:6px;}
-.g-l1{grid-template-columns:5fr 3fr 3fr;grid-template-rows:300px 220px;}
-.g-l2{grid-template-columns:repeat(4,1fr);grid-template-rows:250px 220px;}
-.g-l3{grid-template-columns:repeat(3,1fr);grid-template-rows:280px 220px;}
-.g-l4{grid-template-columns:5fr 4fr;grid-template-rows:320px 220px;}
-.g-l5{grid-template-columns:repeat(3,1fr);grid-template-rows:280px 220px;}
-.gi{overflow:hidden;position:relative;background:var(--bd);border-radius:8px;cursor:pointer;}
-.gi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .4s;opacity:.85;}
-.gi:hover img{transform:scale(1.1) rotate(1deg);opacity:1;}
-.gi-cap{position:absolute;bottom:0;left:0;right:0;padding:.8rem 1rem;background:linear-gradient(transparent,rgba(15,10,8,.8));color:rgba(250,250,247,.95);font-size:11px;letter-spacing:.08em;opacity:0;transition:opacity .3s;pointer-events:none;font-weight:500;}
-.gi:hover .gi-cap{opacity:1;}
-.gi.rs2{grid-row:span 2;}.gi.cs2{grid-column:span 2;}
-.desa-achievements{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bd);margin-bottom:2rem;border:1px solid var(--bd);}
-.da-item{background:var(--w);padding:1.5rem;text-align:center;}
-.da-num{font-family:var(--fd);font-size:2rem;font-weight:700;color:var(--r);line-height:1;margin-bottom:.4rem;}
-.da-label{font-size:11px;color:var(--mu);letter-spacing:.06em;line-height:1.4;}
-
-/* ======================================================
-   LEADERSHIP
-====================================================== */
-#leadership{background:var(--w);}
-.lead-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
-.lead-card{padding:2.2rem;border:1.5px solid var(--bd);position:relative;overflow:hidden;transition:all .3s cubic-bezier(.16,1,.3,1);background:var(--w);}
-.lead-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--r),transparent);transform:scaleX(0);transform-origin:left;transition:transform .35s;}
-.lead-card:hover::after{transform:scaleX(1);}
-.lead-card:hover{border-color:var(--r);box-shadow:0 16px 48px var(--rg);transform:translateY(-6px);}
-.lc-num{font-family:var(--fd);font-size:3.5rem;font-weight:700;color:rgba(185,28,28,.12);line-height:1;margin-bottom:1rem;}
-.lc-role{font-family:var(--fd);font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:.4rem;}
-.lc-org{color:var(--r);font-size:11px;letter-spacing:.08em;margin-bottom:.6rem;font-weight:600;}
-.lc-period{font-size:10px;color:var(--mu);letter-spacing:.08em;margin-bottom:1rem;background:var(--rg);padding:.4rem .8rem;border-radius:4px;display:inline-block;}
-.lc-detail{font-size:13.5px;color:var(--mid);line-height:1.8;}
-
-/* ======================================================
-   CONTACT
-====================================================== */
-#contact{background:var(--dk);color:var(--w);padding:9rem 5rem;}
-.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
-.contact-title{font-family:var(--fd);font-weight:700;font-size:clamp(2.8rem,6vw,5.5rem);line-height:.92;letter-spacing:-.015em;color:var(--w);margin-bottom:1.5rem;}
-.contact-title span{color:var(--r);}
-.contact-sub{font-family:var(--fd);font-size:1.2rem;font-style:italic;color:rgba(250,250,247,.42);margin-bottom:3rem;max-width:400px;}
-.contact-email{display:block;font-family:var(--fd);font-size:clamp(1.4rem,3vw,2.2rem);font-weight:600;color:var(--w);text-decoration:none;border-bottom:2px solid var(--r);padding-bottom:.3rem;margin-bottom:2rem;transition:color .2s;width:fit-content;}
-.contact-email:hover{color:var(--r);}
-.contact-socials{display:flex;flex-wrap:wrap;gap:.8rem;}
-.csoc{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1.2rem;border:1px solid rgba(250,250,247,.1);color:rgba(250,250,247,.55);font-size:10px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;transition:border-color .2s,color .2s,background .2s;}
-.csoc:hover{border-color:var(--r);color:var(--r);background:rgba(185,28,28,.08);}
-.csoc svg{width:13px;height:13px;}
-.cinfo-card{border:1px solid rgba(250,250,247,.07);padding:2.5rem;}
-.cinfo-head{font-family:var(--fd);font-size:1.3rem;font-weight:600;color:var(--w);margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(250,250,247,.07);}
-.cinfo-row{display:flex;align-items:flex-start;gap:1rem;padding:.8rem 0;border-bottom:1px solid rgba(250,250,247,.04);}
-.cinfo-row:last-child{border-bottom:none;}
-.cinfo-icon{width:32px;height:32px;background:rgba(185,28,28,.12);border:1px solid rgba(185,28,28,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--r);}
-.cinfo-label{font-size:10px;color:rgba(250,250,247,.3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.2rem;}
-.cinfo-val{font-size:13px;color:rgba(250,250,247,.72);}
-.cinfo-val a{color:rgba(250,250,247,.72);text-decoration:none;transition:color .2s;}
-.cinfo-val a:hover{color:var(--r);}
-
-/* ======================================================
-   CV SECTION
-====================================================== */
-#cv-section{background:var(--dk);padding:9rem 5rem;border-top:1px solid rgba(250,250,247,.05);}
-#cv-section .sec-eyebrow{color:var(--r);}
-#cv-section .sec-eyebrow::before{background:var(--r);}
-#cv-section .sec-title{color:rgba(250,250,247,.9);}
-#cv-section .sec-title span{color:var(--r);}
-.cv-viewer-wrap{display:grid;grid-template-columns:1fr 240px;gap:3rem;align-items:start;}
-.cv-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1.2rem;border:1px solid rgba(250,250,247,.14);color:rgba(250,250,247,.55);font-size:10px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;background:none;font-family:var(--fb);transition:border-color .2s,color .2s,background .2s;text-decoration:none;margin-bottom:1.5rem;}
-.cv-btn:hover{border-color:var(--r);color:var(--r);background:rgba(185,28,28,.08);}
-.cv-simple-viewer{width:100%;border:none;display:block;background:#fff;}
-.cv-info-panel{flex-shrink:0;}
-.cv-info-title{font-family:var(--fd);font-size:1.3rem;font-weight:600;color:rgba(250,250,247,.85);margin-bottom:1rem;}
-.cv-info-list{list-style:none;margin-bottom:2rem;}
-.cv-info-list li{padding:.6rem 0;border-bottom:1px solid rgba(250,250,247,.05);font-size:12px;color:rgba(250,250,247,.42);display:flex;align-items:center;gap:.6rem;}
-.cv-info-list li svg{color:var(--r);flex-shrink:0;}
-.cv-download-btn{display:flex;align-items:center;gap:.7rem;padding:.8rem 1.4rem;background:var(--r);color:#fff;font-size:10px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:background .2s;font-family:var(--fb);width:100%;justify-content:center;border:none;cursor:pointer;margin-bottom:.8rem;}
-.cv-download-btn:hover{background:var(--r2);}
-
-/* ======================================================
-   FOOTER
-====================================================== */
-footer{background:var(--dk);color:rgba(250,250,247,.55);padding:0;}
-.footer-top{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1.6fr;gap:0;border-bottom:1px solid rgba(250,250,247,.05);}
-.footer-col{padding:3rem 2.5rem;border-right:1px solid rgba(250,250,247,.05);}
-.footer-col:last-child{border-right:none;}
-.footer-col-title{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(250,250,247,.35);margin-bottom:1.3rem;}
-.footer-logo-big{font-family:var(--fd);font-size:2rem;font-weight:700;color:rgba(250,250,247,.88);display:flex;align-items:center;gap:.5rem;margin-bottom:1rem;}
-.footer-logo-big span{color:var(--r);}
-.footer-brand-desc{font-size:12px;color:rgba(250,250,247,.38);line-height:1.75;margin-bottom:1.2rem;max-width:240px;}
-.footer-status{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .9rem;border:1px solid rgba(22,163,74,.28);background:rgba(22,163,74,.05);font-size:10px;letter-spacing:.1em;color:#4ade80;margin-bottom:1.5rem;}
-.fstatus-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;animation:blink 1.5s infinite;flex-shrink:0;}
-.footer-socials{display:flex;gap:.6rem;}
-.fsoc{width:34px;height:34px;border:1px solid rgba(250,250,247,.1);display:flex;align-items:center;justify-content:center;color:rgba(250,250,247,.38);text-decoration:none;transition:border-color .2s,color .2s,background .2s;}
-.fsoc:hover{border-color:var(--r);color:var(--r);background:rgba(185,28,28,.08);}
-.footer-links{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
-.footer-links li{display:flex;align-items:center;gap:.6rem;font-size:12px;color:rgba(250,250,247,.45);}
-.footer-links li svg{color:var(--r);flex-shrink:0;}
-.footer-links a{color:rgba(250,250,247,.45);text-decoration:none;transition:color .2s;}
-.footer-links a:hover{color:var(--r);}
-.fedu-item{margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid rgba(250,250,247,.05);}
-.fedu-item:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0;}
-.fedu-deg{font-size:12px;color:rgba(250,250,247,.68);font-weight:500;margin-bottom:.15rem;}
-.fedu-uni{font-size:11px;color:var(--r);letter-spacing:.04em;margin-bottom:.2rem;}
-.fedu-year{font-size:10px;color:rgba(250,250,247,.28);letter-spacing:.06em;}
-.footer-map-wrap{position:relative;height:220px;overflow:hidden;border:1px solid rgba(250,250,247,.08);margin-bottom:.8rem;}
-.footer-map-wrap iframe{position:absolute;inset:0;width:100%;height:100%;display:block;}
-.map-pin-label{position:absolute;top:.6rem;left:.6rem;z-index:2;background:rgba(15,10,8,.9);backdrop-filter:blur(8px);padding:.35rem .7rem;font-size:10px;letter-spacing:.08em;color:rgba(250,250,247,.82);display:flex;align-items:center;gap:.4rem;pointer-events:none;}
-.map-full-link{font-size:10px;letter-spacing:.1em;color:var(--r);text-decoration:none;transition:opacity .2s;display:block;text-align:right;}
-.map-full-link:hover{opacity:.7;}
-.footer-divider{height:1px;background:rgba(250,250,247,.04);}
-.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding:1.3rem 2.5rem;flex-wrap:wrap;gap:.8rem;}
-.footer-copy{font-size:10px;color:rgba(250,250,247,.18);letter-spacing:.06em;}
-.footer-made{font-size:10px;color:rgba(250,250,247,.18);letter-spacing:.06em;}
-.footer-cta-link{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--r);text-decoration:none;transition:opacity .2s;}
-.footer-cta-link:hover{opacity:.7;}
-
-/* ======================================================
-   RESPONSIVE
-====================================================== */
-@media(max-width:1100px){
-  #hero{grid-template-columns:1fr;}.hero-right{display:none;}
-  .hero-left{padding:120px 3rem 80px;}
-  section{padding:7rem 3rem;}
-  .about-layout{grid-template-columns:1fr;gap:3.5rem;}.about-photo-col{max-width:360px;}
-  .skills-layout{flex-direction:column;}
-  .contact-inner{grid-template-columns:1fr;}
-  .cv-viewer-wrap{grid-template-columns:1fr;}.cv-info-panel{width:100%;display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start;}
-  .footer-top{grid-template-columns:1fr 1fr;}
-  .footer-col:nth-child(2){border-right:none;}.footer-col:last-child{border-right:none;}
-  .footer-bottom{padding:1.2rem 1.5rem;}
-  .proj-tabs-wrap{flex-direction:row;}
-}
-@media(max-width:768px){
-  nav{padding:0 1.5rem;}.nav-links,.nav-hire{display:none;}.hamburger{display:flex;}
-  section{padding:5rem 1.5rem;}
-  .gallery{grid-template-columns:1fr 1fr!important;grid-template-rows:auto!important;}
-  .gi.rs2{grid-row:span 1;}.gi.cs2{grid-column:span 2;}
-  .hero-left{padding:110px 1.5rem 70px;}.hero-stats{gap:1.5rem;}
-  .proj-meta{grid-template-columns:1fr;}.proj-dt{text-align:left;}
-  .footer-top{grid-template-columns:1fr;}
-  .footer-col{border-right:none;border-bottom:1px solid rgba(250,250,247,.05);padding:2rem 1.5rem;}
-  .footer-map-wrap{height:180px;}
-  .cv-simple-viewer{height:480px;}
-  #cv-section{padding:5rem 1.5rem;}
-  .desa-achievements{grid-template-columns:1fr 1fr;}
-}
-@media(max-width:480px){
-  .hero-name{font-size:clamp(3rem,16vw,5rem)!important;}.sec-title{font-size:2.2rem;}
-  .gallery{grid-template-columns:1fr!important;}.gi.cs2{grid-column:span 1;}
-  .hero-btns{flex-direction:column;}.hero-stats{flex-wrap:wrap;gap:1.2rem;}
-  .cert-cards{grid-template-columns:1fr;}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
 <!-- LIGHTBOX MODAL -->
-<div class="lightbox-modal" id="lightboxModal">
+<div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Pratinjau gambar">
   <div class="lightbox-content">
-    <img class="lightbox-img" id="lightboxImg" src="" alt="Gambar full size">
-    <div class="lightbox-close" id="lightboxClose" title="Tutup (Esc)">&times;</div>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="Gambar ukuran penuh">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Tutup">&times;</button>
     <div class="lightbox-info" id="lightboxInfo"></div>
   </div>
 </div>
 
-<!-- CURSOR -->
-<div id="cur" style="position:fixed;top:0;left:0;pointer-events:none;z-index:9999"><div id="cur-inner"></div></div>
-<div id="cur-outer"></div>
+<!-- CUSTOM CURSOR (Desktop only) -->
+<div id="cur" aria-hidden="true"><div id="cur-inner"></div></div>
+<div id="cur-outer" aria-hidden="true"></div>
 
 <!-- MOBILE OVERLAY -->
-<nav class="mob-overlay" id="mobMenu" role="dialog" aria-label="Menu">
-  <button class="mob-x" id="mobClose" aria-label="Tutup">✕</button>
-  <a href="#about" class="mob-link">About</a>
-  <a href="#skills" class="mob-link">Skills</a>
-  <a href="#projects" class="mob-link">Projects</a>
-  <a href="#leadership" class="mob-link">Leadership</a>
+<nav class="mob-overlay" id="mobMenu" role="dialog" aria-label="Menu mobile">
+  <button class="mob-x" id="mobClose" aria-label="Tutup menu">&times;</button>
+  <a href="#about" class="mob-link">Tentang</a>
+  <a href="#research" class="mob-link">Publikasi &amp; HKI</a>
+  <a href="#skills" class="mob-link">Skills &amp; Sertifikasi</a>
+  <a href="#projects" class="mob-link">Proyek Live</a>
+  <a href="#leadership" class="mob-link">Kepemimpinan</a>
   <a href="#cv-section" class="mob-link">CV</a>
-  <a href="#contact" class="mob-link">Contact</a>
+  <a href="#contact" class="mob-link">Kontak</a>
 </nav>
 
-<!-- NAV -->
+<!-- NAVIGATION -->
 <nav id="mainnav" aria-label="Navigasi utama">
   <a href="#hero" class="logo">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--r);flex-shrink:0" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="color:var(--r2);flex-shrink:0" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
     Fadli<span class="logo-dot">.</span>
   </a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#research">Publikasi &amp; HKI</a></li>
+    <li><a href="#skills">Sertifikasi</a></li>
+    <li><a href="#projects">Proyek</a></li>
+    <li><a href="#leadership">Kepemimpinan</a></li>
     <li><a href="#cv-section">CV</a></li>
-    <li><a href="#contact" class="nav-hire">Hire Me</a></li>
+    <li><a href="#contact" class="nav-hire">Hubungi</a></li>
   </ul>
-  <button class="hamburger" id="ham" aria-label="Menu" aria-expanded="false">
+  <button class="hamburger" id="ham" aria-label="Buka menu" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
 </nav>
@@ -510,19 +63,17 @@ footer{background:var(--dk);color:rgba(250,250,247,.55);padding:0;}
     <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="morphGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" style="stop-color:#B91C1C;stop-opacity:.9"/>
-          <stop offset="100%" style="stop-color:#7F1D1D;stop-opacity:.4"/>
+          <stop offset="0%" style="stop-color:#DC2626;stop-opacity:.85"/>
+          <stop offset="100%" style="stop-color:#7F1D1D;stop-opacity:.35"/>
         </linearGradient>
-        <filter id="morphBlur"><feGaussianBlur stdDeviation="3"/></filter>
+        <filter id="morphBlur"><feGaussianBlur stdDeviation="3.5"/></filter>
       </defs>
-      <g style="animation:morphRotate 32s linear infinite;transform-origin:100px 100px">
-        <ellipse cx="100" cy="100" rx="72" ry="62" fill="url(#morphGrad1)" opacity=".06" filter="url(#morphBlur)" style="animation:morphPulse 8s ease-in-out infinite"/>
+      <g style="animation:morphRotate 30s linear infinite;transform-origin:100px 100px">
+        <ellipse cx="100" cy="100" rx="72" ry="60" fill="url(#morphGrad1)" opacity=".08" filter="url(#morphBlur)" style="animation:morphPulse 8s ease-in-out infinite"/>
       </g>
       <g style="animation:morphRotate 22s linear reverse infinite;transform-origin:100px 100px">
-        <ellipse cx="105" cy="98" rx="54" ry="48" fill="url(#morphGrad1)" opacity=".09" filter="url(#morphBlur)" style="animation:morphPulse 6s ease-in-out 1s infinite"/>
+        <ellipse cx="104" cy="96" rx="52" ry="46" fill="url(#morphGrad1)" opacity=".11" filter="url(#morphBlur)" style="animation:morphPulse 6s ease-in-out 1s infinite"/>
       </g>
-      <path id="coreBlob" d="M54,38 C68,20 88,18 100,28 C112,38 116,55 110,68 C104,81 88,88 72,86 C56,84 42,74 40,61 C38,48 40,56 54,38Z" fill="url(#morphGrad1)" opacity=".13" filter="url(#morphBlur)" style="animation:morphPulse 5s ease-in-out 0.5s infinite"/>
-      <circle cx="100" cy="100" r="28" fill="var(--r)" opacity=".04" style="animation:morphPulse 4s ease-in-out 2s infinite"/>
     </svg>
   </div>
 
@@ -530,43 +81,56 @@ footer{background:var(--dk);color:rgba(250,250,247,.55);padding:0;}
     <div class="hero-lines" aria-hidden="true"></div>
     <div class="hero-pre">
       <div class="hero-pre-line"></div>
-      <span class="hero-pre-text">Portfolio — 2025</span>
-      <span class="hero-pre-badge">Open to Work</span>
+      <span class="hero-pre-text">Portofolio — 2026</span>
+      <span class="hero-pre-badge">Fresh Graduate S.Si. · Open to Work</span>
     </div>
-    <h1 class="hero-name" aria-label="Fadli Kurnia Ramadhan">
-      <span class="line"><span class="inner" style="font-size:clamp(3.5rem,8vw,7rem)">FADLI</span></span>
-      <span class="line"><span class="inner" style="font-size:clamp(3.5rem,8vw,7rem)">KURNIA</span></span>
-      <span class="line"><span class="inner" style="font-size:clamp(2.8rem,6.5vw,5.8rem);color:var(--r);">RAMADHAN</span></span>
+
+    <h1 class="hero-name" aria-label="Fadli Kurnia Ramadhan, S.Si.">
+      <span class="line"><span class="inner">FADLI</span></span>
+      <span class="line"><span class="inner">KURNIA</span></span>
+      <span class="line"><span class="inner accent">RAMADHAN</span></span>
+      <span class="hero-degree">Sarjana Sains (S.Si.) · Lulus Cepat 3,5 Tahun</span>
     </h1>
+
+    <div class="hero-mob-portrait">
+      <img src="assets/fadli-merah.jpg" alt="Pasfoto formal berlatar merah Fadli Kurnia Ramadhan, S.Si." class="cert-clickable">
+      <div>
+        <div class="hmp-title">Fadli Kurnia Ramadhan, S.Si.</div>
+        <div class="hmp-sub">IPK 3,93 / 4,00 · Sangat Memuaskan</div>
+        <div class="hmp-meta">BNSP Applied AI &amp; CAIE · BRIN MBKM (95,00) · 3 HKI Kemenkum RI</div>
+      </div>
+    </div>
+
     <div class="hero-role-row">
-      <div class="hero-role-pill">IT / Software &amp; Data Analyst</div>
+      <div class="hero-role-pill">GIS &amp; Remote Sensing · Data &amp; AI · WebGIS</div>
       <div class="hero-role-divider"></div>
       <span class="hero-role-univ">Sistem Informasi Kelautan · UPI</span>
     </div>
-    <p class="hero-tagline"><em>"Merancang data menjadi keputusan,</em><br>dan kode menjadi dampak nyata."</p>
+
+    <p class="hero-tagline"><em>"Mengubah data satelit menjadi kecerdasan spasial,</em><br>dan otomasi AI menjadi solusi berdampak nyata."</p>
+
     <div class="hero-btns">
-      <a href="#projects" class="btn-r magnetic-btn"><span>Lihat Proyek</span><span>↓</span></a>
-      <a href="mailto:fadli04@upi.edu" class="btn-g magnetic-btn"><span>Hubungi</span></a>
+      <a href="#projects" class="btn-r"><span>Jelajahi Proyek Live</span><span>&darr;</span></a>
+      <a href="#cv-section" class="btn-g"><span>Lihat &amp; Unduh CV</span></a>
+      <a href="https://drive.google.com/drive/folders/1v0mV5YsKgWfO-NNMh4nKTpLNmVF5-ewD?usp=sharing" target="_blank" rel="noopener" class="btn-g"><span>Folder Drive HR &nearr;</span></a>
     </div>
+
     <div class="hero-stats">
-      <div><div class="hs-num">3.90</div><div class="hs-lbl">IPK / 4.00</div></div>
-      <div><div class="hs-num">6+</div><div class="hs-lbl">Proyek</div></div>
-      <div><div class="hs-num">5+</div><div class="hs-lbl">Sertifikasi</div></div>
-      <div><div class="hs-num">80+</div><div class="hs-lbl">Mahasiswa Diajar</div></div>
+      <div><div class="hs-num">3,93</div><div class="hs-lbl">IPK / 4,00<br>7 Semester</div></div>
+      <div><div class="hs-num">3 HKI</div><div class="hs-lbl">Hak Cipta Resmi<br>Kemenkum RI</div></div>
+      <div><div class="hs-num">3 Paper</div><div class="hs-lbl">Penulis Pertama<br>Scopus Q2 &amp; SINTA</div></div>
+      <div><div class="hs-num">150+</div><div class="hs-lbl">Mahasiswa<br>Dibimbing (Asdos)</div></div>
     </div>
   </div>
 
-  <div class="hero-right" aria-label="Foto Fadli">
-    <!-- ================================================
-         FOTO HERO — ganti 'FADLI.jpeg' dengan nama file foto kamu
-         ================================================ -->
-    <div class="hero-photo"></div>
-    <div class="photo-tint" aria-hidden="true"></div>
+  <div class="hero-right" aria-label="Pasfoto formal Fadli Kurnia Ramadhan berlatar merah">
+    <img src="assets/fadli-merah.jpg" alt="Pasfoto formal berlatar merah Fadli Kurnia Ramadhan, S.Si." class="hero-photo-img">
     <div class="photo-frame" aria-hidden="true"></div>
     <div class="photo-scan" aria-hidden="true"></div>
     <div class="photo-badge">
-      <div class="pb-num">3.90</div>
-      <div class="pb-lbl">IPK · Beasiswa Jenius</div>
+      <div class="pb-num">3,93</div>
+      <div class="pb-lbl">IPK · Sarjana Sains (S.Si.)</div>
+      <div class="pb-sub">Lulus Cepat 3,5 Thn · BNSP AI &amp; BRIN (95)</div>
     </div>
   </div>
 
@@ -579,584 +143,808 @@ footer{background:var(--dk);color:rgba(250,250,247,.55);padding:0;}
 <!-- MARQUEE -->
 <div class="marquee-band" aria-hidden="true">
   <div class="marquee-track">
-    <span>Data Analysis</span><span class="dot">·</span><span>Web Development</span><span class="dot">·</span><span>GIS &amp; Remote Sensing</span><span class="dot">·</span><span>Machine Learning</span><span class="dot">·</span><span>ArcGIS</span><span class="dot">·</span><span>Python</span><span class="dot">·</span><span>IT Support</span><span class="dot">·</span><span>Google Earth Engine</span><span class="dot">·</span><span>Leadership</span><span class="dot">·</span><span>Konservasi Kelautan</span><span class="dot">·</span>
-    <span>Data Analysis</span><span class="dot">·</span><span>Web Development</span><span class="dot">·</span><span>GIS &amp; Remote Sensing</span><span class="dot">·</span><span>Machine Learning</span><span class="dot">·</span><span>ArcGIS</span><span class="dot">·</span><span>Python</span><span class="dot">·</span><span>IT Support</span><span class="dot">·</span><span>Google Earth Engine</span><span class="dot">·</span><span>Leadership</span><span class="dot">·</span><span>Konservasi Kelautan</span><span class="dot">·</span>
+    <span>GIS &amp; Remote Sensing</span><span class="dot">&middot;</span><span>Geospatial AI</span><span class="dot">&middot;</span><span>Google Earth Engine</span><span class="dot">&middot;</span><span>Delft3D-FLOW 2DH</span><span class="dot">&middot;</span><span>WebGIS Leaflet.js</span><span class="dot">&middot;</span><span>BNSP Applied AI &amp; CAIE</span><span class="dot">&middot;</span><span>3&times; HKI Kemenkum RI</span><span class="dot">&middot;</span><span>Scopus Q2 &amp; SINTA Author</span><span class="dot">&middot;</span><span>Python &amp; ETL Automation</span><span class="dot">&middot;</span><span>BRIN MBKM Grade A (95)</span><span class="dot">&middot;</span>
+    <span>GIS &amp; Remote Sensing</span><span class="dot">&middot;</span><span>Geospatial AI</span><span class="dot">&middot;</span><span>Google Earth Engine</span><span class="dot">&middot;</span><span>Delft3D-FLOW 2DH</span><span class="dot">&middot;</span><span>WebGIS Leaflet.js</span><span class="dot">&middot;</span><span>BNSP Applied AI &amp; CAIE</span><span class="dot">&middot;</span><span>3&times; HKI Kemenkum RI</span><span class="dot">&middot;</span><span>Scopus Q2 &amp; SINTA Author</span><span class="dot">&middot;</span><span>Python &amp; ETL Automation</span><span class="dot">&middot;</span><span>BRIN MBKM Grade A (95)</span><span class="dot">&middot;</span>
   </div>
 </div>
 
-<!-- ========== ABOUT ========== -->
-<section id="about" aria-label="Tentang saya">
-  <p class="sec-eyebrow">01 — About</p>
+<!-- ========== 01 — ABOUT & EXPERIENCE ========== -->
+<section id="about" aria-label="Tentang saya dan pengalaman">
+  <p class="sec-eyebrow">01 — About &amp; Experience</p>
   <h2 class="sec-title reveal">Tentang <span>Saya</span></h2>
   <div class="about-layout">
     <div class="about-photo-col reveal">
       <div class="about-photo-wrap">
         <div class="corner corner-tl" aria-hidden="true"></div>
         <div class="corner corner-br" aria-hidden="true"></div>
-        <!-- ================================================
-             FOTO ABOUT — ganti 'FADLI.jpeg' dengan nama file foto kamu
-             ================================================ -->
-        <img src="FADLI.jpeg" alt="Foto Fadli Kurnia Ramadhan" loading="lazy">
+        <img src="assets/fadli-merah.jpg" alt="Pasfoto resmi Fadli Kurnia Ramadhan, S.Si. berlatar merah" class="cert-clickable">
       </div>
-      <div class="photo-stat"><div class="ps-num">2023</div><div class="ps-lbl">Angkatan UPI</div></div>
+      <div class="photo-stat">
+        <div class="ps-num">3,93</div>
+        <div class="ps-lbl">S.Si. UPI · 3,5 Tahun</div>
+      </div>
+
       <div class="sidebar-info">
-        <div class="si-item"><div class="si-label">Universitas</div><div class="si-val">UPI</div></div>
+        <div class="si-item"><div class="si-label">Gelar</div><div class="si-val">Sarjana Sains (S.Si.)</div></div>
+        <div class="si-item"><div class="si-label">Universitas</div><div class="si-val">UPI Kampus Serang</div></div>
         <div class="si-item"><div class="si-label">Program Studi</div><div class="si-val">Sistem Informasi Kelautan</div></div>
-        <div class="si-item"><div class="si-label">IPK</div><div class="si-val si-val-accent">3,90 / 4,00</div></div>
-        <div class="si-item"><div class="si-label">Beasiswa</div><div class="si-val">Jenius Scholarship</div></div>
-        <div class="si-item"><div class="si-label">Lokasi</div><div class="si-val">Serang, Banten</div></div>
-        <div class="si-item"><div class="si-label">Status</div><div class="si-val si-open"><span class="si-dot"></span>Open to Work</div></div>
+        <div class="si-item"><div class="si-label">IPK / Yudisium</div><div class="si-val si-val-accent">3,93 / 4,00 (Sangat Memuaskan)</div></div>
+        <div class="si-item"><div class="si-label">Masa Studi</div><div class="si-val">3 Thn 4 Bln (7 Semester)</div></div>
+        <div class="si-item"><div class="si-label">Sertifikasi Inti</div><div class="si-val">BNSP Applied AI &amp; CAIE</div></div>
+        <div class="si-item"><div class="si-label">Lokasi</div><div class="si-val">Serang, Banten / Sukabumi</div></div>
+        <div class="si-item"><div class="si-label">Status</div><div class="si-val si-open"><span class="si-dot"></span>Siap Onsite / Hybrid / Remote</div></div>
       </div>
+
       <div class="sidebar-links">
-        <a href="https://linkedin.com/in/fadli-kurnia-8515952ab" class="sl-link" target="_blank" rel="noopener">
-          <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-          LinkedIn Profile
+        <a href="https://www.linkedin.com/in/fadli-kurnia-6515952ab" class="sl-link" target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          LinkedIn — fadli-kurnia-6515952ab
         </a>
         <a href="https://github.com/Fadli-byte" class="sl-link" target="_blank" rel="noopener">
-          <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-          GitHub Projects
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          GitHub — Fadli-byte
+        </a>
+        <a href="mailto:fkr28572@gmail.com" class="sl-link">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          fkr28572@gmail.com
         </a>
         <a href="mailto:fadli04@upi.edu" class="sl-link">
-          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           fadli04@upi.edu
+        </a>
+        <a href="https://drive.google.com/drive/folders/1v0mV5YsKgWfO-NNMh4nKTpLNmVF5-ewD?usp=sharing" class="sl-link" target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          Folder Drive HR (Sertifikat, HKI &amp; Karya)
         </a>
       </div>
     </div>
 
     <div class="about-text-col">
       <div class="about-bio reveal">
-        <p>Saya adalah <strong>Fadli Kurnia Ramadhan</strong>, mahasiswa <strong>Sistem Informasi Kelautan UPI</strong> angkatan 2023 dengan IPK <strong>3,90/4,00</strong> dan penerima <strong>Beasiswa Jenius</strong>. Saya terobsesi pada persimpangan antara teknologi, data, dan lingkungan kelautan.</p>
-        <p>Berpengalaman dalam <strong>pengembangan web, analisis data,</strong> dan <strong>IT support</strong> melalui magang nyata di industri — dari perusahaan energi, pertambangan, hingga lembaga pemerintahan seperti BMKG.</p>
-        <p>Memiliki sertifikasi profesional di bidang <strong>Data Engineering, Machine Learning, dan AI</strong>. Aktif sebagai <strong>Ketua Umum Dewan Perwakilan HIMATASKA</strong> dan peraih Anugerah <strong>Kemendikbud RI</strong>.</p>
+        <p>Saya adalah <strong>Fadli Kurnia Ramadhan, S.Si.</strong>, lulusan akseleratif <span class="hl">Sistem Informasi Kelautan UPI (3,5 tahun / 7 semester)</span> dengan <span class="hl">IPK 3,93/4,00 (Sangat Memuaskan)</span>, penerima <strong>Beasiswa Jenius</strong>, serta Juara 1 beruntun <strong>ASIK IV (2024) &amp; ASIK V (2025)</strong>.</p>
+        <p>Terbiasa mengeksekusi proyek <strong>end-to-end</strong> lintas disiplin: mengotomatisasi 26 tahun pengolahan citra satelit, simulasi hidrodinamika Delft3D-FLOW, &amp; proyeksi iklim CMIP6 di <span class="hl">BRIN (Nilai A / 95,00)</span>; membangun pipeline ETL &amp; dasbor BI di <strong>PT Gandasari Group Investama (Nilai A / 93,00)</strong>; hingga meluncurkan <strong>8+ aplikasi WebGIS, NLP &amp; AI</strong> produksi yang siap diuji langsung.</p>
+        <p>Diperkuat <strong>Sertifikasi Nasional BNSP Applied AI (KOMPETEN)</strong>, <strong>CAIE</strong>, <strong>5&times; Altair RapidMiner Internasional</strong>, pemegang <span class="hl">3 HKI Resmi Kementerian Hukum RI</span>, penulis pertama <strong>3 manuskrip ilmiah (Scopus Q2 Springer &amp; SINTA)</strong>, serta pengalaman memimpin <strong>120+ pengurus organisasi</strong>.</p>
       </div>
+
+      <div class="edu-highlight reveal">
+        <div class="edu-hl-top">
+          <div class="edu-hl-deg">Universitas Pendidikan Indonesia (UPI) — Kampus Serang</div>
+          <div class="edu-hl-date">Juni 2023 – Desember 2026</div>
+        </div>
+        <div class="edu-hl-sub">Sarjana Sains (S.Si.) Sistem Informasi Kelautan · IPK 3,93 / 4,00 · Lulus Cepat 3 Tahun 4 Bulan (148 SKS)</div>
+        <p class="edu-hl-thesis"><strong>Skripsi (Kolaborasi Riset BRIN):</strong> <em>Dinamika Spasio-Temporal Kelas Spektral Terumbu Karang di Teluk Saleh, Indonesia: Pemetaan Historis (2000–2025), Hubungan Lingkungan–Oseanografi dan Proyeksi (2026–2045)</em> — mengintegrasikan Sentinel-2 SDB Random Forest, Landsat DII–K-Means, Delft3D-FLOW 2DH, &amp; CMIP6.</p>
+        <div class="edu-hl-links">
+          <a href="https://drive.google.com/file/d/18OtDktVdg1elz1HskDVAgMiFwIgYfKMn/view?usp=sharing" target="_blank" rel="noopener" class="mini-pill">Transkrip IPK 3,93 &nearr;</a>
+          <a href="https://drive.google.com/file/d/1tMCW7nq6dn7-7xhurJkvh4wHrQzwlTzy/view?usp=sharing" target="_blank" rel="noopener" class="mini-pill">Portofolio SKPI Terverifikasi &nearr;</a>
+          <a href="https://drive.google.com/file/d/1StWXqDfqPzMPzTwzkg-PWLZBnA3T3dXn/view?usp=sharing" target="_blank" rel="noopener" class="mini-pill">Baca Naskah Skripsi &nearr;</a>
+        </div>
+      </div>
+
       <div class="about-divider"></div>
-      <div class="about-values reveal"><strong>Data Analysis</strong> · <strong>Web Development</strong> · <strong>GIS</strong> · <strong>Machine Learning</strong> · <strong>Leadership</strong> · <strong>Konservasi</strong></div>
+
       <div class="reveal">
-        <div class="exp-title">Pengalaman Kerja</div>
+        <div class="exp-title">Pengalaman Kerja, Riset &amp; Magang Profesional</div>
         <ul class="exp-list">
-          <li class="exp-item"><div class="exp-dot"></div><div class="exp-body"><div class="exp-role">Data Analyst</div><div class="exp-company">PT Gandasari Energi</div><div class="exp-period">2026 · 3 bulan</div><div class="exp-desc">Mengolah dan menganalisis data operasional menggunakan Python, menyusun laporan dan visualisasi data untuk mendukung keputusan manajemen, serta mengembangkan pipeline data untuk efisiensi pelaporan.</div></div></li>
-          <li class="exp-item"><div class="exp-dot"></div><div class="exp-body"><div class="exp-role">IT Engineer</div><div class="exp-company">PT A3 Sarana Daya &amp; PT Alfa Granitama (Pertambangan)</div><div class="exp-period">2026 · 2 bulan</div><div class="exp-desc">Troubleshooting hardware, konfigurasi jaringan WiFi, maintenance perangkat IT di lingkungan pertambangan, dan mendukung kelancaran operasional sistem IT harian.</div></div></li>
-          <li class="exp-item"><div class="exp-dot"></div><div class="exp-body"><div class="exp-role">PIC Produksi</div><div class="exp-company">PT Gandasari Shipping Line</div><div class="exp-period">2026 · 1 bulan</div><div class="exp-desc">Mengawasi proses produksi harian dan memastikan target operasional terpenuhi, berkoordinasi lintas divisi untuk kelancaran alur kerja.</div></div></li>
-          <li class="exp-item"><div class="exp-dot"></div><div class="exp-body"><div class="exp-role">Asisten Dosen &amp; Asisten Praktikum</div><div class="exp-company">Sistem Informasi Kelautan, UPI Serang</div><div class="exp-period">Sep 2025 – Jan 2026</div><div class="exp-desc">Menyusun RPS dan materi kuliah Pengindraan Jauh, membimbing mahasiswa dalam praktikum GIS dan ArcGIS, serta mengajar 80+ mahasiswa.</div></div></li>
-          <li class="exp-item"><div class="exp-dot"></div><div class="exp-body"><div class="exp-role">Admin PDDIKTI Prodi</div><div class="exp-company">Universitas Pendidikan Indonesia</div><div class="exp-period">Apr 2024 – Feb 2025</div><div class="exp-desc">Mengelola basis data akademik mahasiswa pada sistem PDDIKTI, input dan validasi data nilai dengan akurasi tinggi.</div></div></li>
+          <li class="exp-item">
+            <div class="exp-dot"></div>
+            <div>
+              <div class="exp-top">
+                <div class="exp-role">Asisten Peneliti Magang — Geospatial AI, Remote Sensing &amp; Pemodelan Iklim</div>
+                <span class="exp-badge">Nilai A · 95,00 / 100</span>
+              </div>
+              <div class="exp-company">Badan Riset dan Inovasi Nasional (BRIN) — Program MBKM (900 Jam)</div>
+              <div class="exp-period">Agustus 2026 – Desember 2026 · Cibinong, Jawa Barat</div>
+              <div class="exp-desc">Merancang pipeline otomatisasi pengolahan 26 tahun citra satelit (Landsat 2000–2025 &amp; Sentinel-2) di Google Earth Engine &amp; Python untuk Random Forest SDB dan klasifikasi bentik Lyzenga DII–K-Means di bawah bimbingan Prof. Dr. Taslim Arifin, M.Si. Mengeksekusi simulasi hidrodinamika Delft3D-FLOW 2DH + pasang surut TPXO10, analisis ERA5/CMEMS (OLS–LOOCV R&sup2; = 0,9176), proyeksi CMIP6, dan peta 3D daya dukung ECCI untuk manuskrip Scopus Q2 Springer.</div>
+            </div>
+          </li>
+          <li class="exp-item">
+            <div class="exp-dot"></div>
+            <div>
+              <div class="exp-top">
+                <div class="exp-role">Web &amp; UI/UX Developer Intern (MSIB Batch 5)</div>
+                <span class="exp-badge">Usability 96% · 10 Kompetensi</span>
+              </div>
+              <div class="exp-company">PT Vinix Seven Aurum — Produk Live BodyWise</div>
+              <div class="exp-period">Agustus 2026 – Desember 2026 · Yogyakarta (Remote)</div>
+              <div class="exp-desc">Merancang hingga meluncurkan aplikasi web responsif <strong>BodyWise</strong> ke production Vercel (Dark/Light Mode, autentikasi JWT, tracking nutrisi/latihan, chatbot &amp; pengujian REST API via Postman) menggunakan Figma, JavaScript, dan AI-assisted coding hingga meraih skor usability testing 96%.</div>
+            </div>
+          </li>
+          <li class="exp-item">
+            <div class="exp-dot"></div>
+            <div>
+              <div class="exp-top">
+                <div class="exp-role">Analis Data Magang — Otomasi ETL &amp; Business Intelligence</div>
+                <span class="exp-badge">Nilai A · 93 / 100</span>
+              </div>
+              <div class="exp-company">PT Gandasari Energi (PT Gandasari Group Investama — MBKM 900 Jam)</div>
+              <div class="exp-period">Maret 2026 – Mei 2026 · Bojonegara, Serang, Banten</div>
+              <div class="exp-desc">Mempercepat pelaporan manajemen melalui otomatisasi pembersihan data operasional/produksi, skrip ETL berbasis Python, SQL, MS Excel lanjutan, serta pembangunan dasbor KPI interaktif Google Looker Studio.</div>
+            </div>
+          </li>
+          <li class="exp-item">
+            <div class="exp-dot"></div>
+            <div>
+              <div class="exp-top">
+                <div class="exp-role">Teknisi IT Support Multi-Lokasi &amp; Production PIC Perkapalan</div>
+                <span class="exp-badge">Rotasi Lintas Divisi</span>
+              </div>
+              <div class="exp-company">PT A3 Sarana Daya, PT Alfa Granitama &amp; PT Dok Perkapalan Gandasari</div>
+              <div class="exp-period">Februari 2026 – Mei 2026 · Bojonegara, Serang, Banten</div>
+              <div class="exp-desc">Menangani instalasi hardware/OS, troubleshooting jaringan LAN &amp; Wi-Fi lintas lokasi kerja tanpa downtime, serta mengawal progres harian proyek pembangunan kapal tunda &amp; tongkang (fabrikasi, pengelasan, perakitan lambung, QC &amp; K3).</div>
+            </div>
+          </li>
+          <li class="exp-item">
+            <div class="exp-dot"></div>
+            <div>
+              <div class="exp-top">
+                <div class="exp-role">Asisten Dosen, Praktikum &amp; Koordinator Survei Lapangan</div>
+                <span class="exp-badge">150+ Mahasiswa</span>
+              </div>
+              <div class="exp-company">Prodi Sistem Informasi Kelautan, UPI Kampus Serang (No. B-184/UN40.C5/PK.02.02/2026)</div>
+              <div class="exp-period">September 2025 – Desember 2026 · Serang, Banten</div>
+              <div class="exp-desc">Membimbing dan mengevaluasi 150+ mahasiswa pada mata kuliah &amp; praktikum Penginderaan Jauh dan Sumberdaya Pesisir (ArcGIS Pro, QGIS, Google Earth Engine) serta mengoordinasikan 15+ personel dalam survei lapangan &amp; ground-truth ekosistem mangrove.</div>
+            </div>
+          </li>
+          <li class="exp-item">
+            <div class="exp-dot"></div>
+            <div>
+              <div class="exp-top">
+                <div class="exp-role">Staf Administrasi Data Akademik (PDDIKTI) &amp; Pengalaman Bisnis/Kasir</div>
+                <span class="exp-badge">Akurasi 100%</span>
+              </div>
+              <div class="exp-company">Prodi SIK UPI (PDDIKTI) · PT Virus Net Indonesia · Honda Wing Dealer</div>
+              <div class="exp-period">Januari 2024 – Februari 2025 · Banten &amp; Sukabumi</div>
+              <div class="exp-desc">Menjaga integritas dan sinkronisasi data akademik nasional PDDIKTI dengan akurasi 100% (Apr 2024–Feb 2025); sebelumnya mendukung riset prospek B2B/residensial di PT Virus Net Indonesia dan rekonsiliasi transaksi kas harian tanpa selisih di Honda Wing Dealer.</div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ========== SKILLS ========== -->
-<section id="skills" aria-label="Keahlian">
-  <p class="sec-eyebrow">02 — Skills</p>
-  <h2 class="sec-title reveal">Technical <span>Toolkit</span></h2>
+<!-- ========== 02 — RESEARCH PUBLICATIONS & 3 HKI ========== -->
+<section id="research" aria-label="Publikasi ilmiah dan HKI">
+  <p class="sec-eyebrow">02 — Publications &amp; Intellectual Property</p>
+  <h2 class="sec-title reveal">Publikasi Ilmiah &amp; <span>3 HKI Resmi</span></h2>
+
+  <div class="cert-title reveal" style="margin-bottom:1.5rem;">
+    <span>3 Manuskrip Ilmiah Penulis Pertama &amp; Konferensi (2025–2026)</span>
+    <a href="https://drive.google.com/drive/folders/1Zhl-Y79rQlkpDvGu4oMh0A1i7Tb54VbL?usp=sharing" target="_blank" rel="noopener" class="mini-pill">Folder Naskah &amp; Karya &nearr;</a>
+  </div>
+
+  <div class="research-grid">
+    <article class="pub-card reveal">
+      <div>
+        <div class="pub-tag">Scopus Q2 · Springer (Resubmission 2026)</div>
+        <h3 class="pub-title">Spatio-Temporal Dynamics of the Coral Reef Spectral Class in Saleh Bay, Indonesia (2000–2025) &amp; CMIP6 Estimates (2026–2045)</h3>
+        <div class="pub-authors">Fadli Kurnia Ramadhan*, A. A. Rosalia, Prof. Dr. Taslim Arifin (BRIN) — Journal of Coastal Conservation</div>
+        <p class="pub-desc">Otomatisasi 26 tahun Landsat + Sentinel-2 Random Forest SDB, Lyzenga DII–K-Means, Delft3D-FLOW 2DH (TPXO10), analisis regresi kuat ERA5/CMEMS, &amp; skenario iklim CMIP6 SSP2-4.5/SSP5-8.5.</p>
+      </div>
+      <div>
+        <div class="pub-metrics">
+          <span class="pub-metric">OLS–LOOCV R&sup2; = 0,9176</span>
+          <span class="pub-metric">82,35% Validasi BRIN</span>
+          <span class="pub-metric">26 Tahun Data</span>
+        </div>
+        <div class="hki-actions">
+          <a href="https://drive.google.com/file/d/1NHpJ8xb4lrC9WMXFmtXZH6zXbE6FAm0K/view?usp=sharing" target="_blank" rel="noopener" class="mini-pill">Lihat Manuskrip &nearr;</a>
+          <a href="https://drive.google.com/file/d/1StWXqDfqPzMPzTwzkg-PWLZBnA3T3dXn/view?usp=sharing" target="_blank" rel="noopener" class="mini-pill">Baca Skripsi &nearr;</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="pub-card reveal reveal-d1">
+      <div>
+        <div class="pub-tag">SINTA · JGRS (First Author 2026)</div>
+        <h3 class="pub-title">Kerentanan dan Proyeksi Perubahan Mangrove terhadap Kenaikan Muka Air Laut di Pontang, Teluk Banten (2026–2100)</h3>
+        <div class="pub-authors">Fadli Kurnia Ramadhan*, L. Anzani, W. A. Arifin — Jurnal Geosains dan Remote Sensing (JGRS)</div>
+        <p class="pub-desc">Klasifikasi Random Forest Sentinel-2 L2A 10 m (2020–2026: ekspansi 69,31 ha &rarr; 97,78 ha) dipadukan FABDEM V1-2 &amp; proyeksi kenaikan muka laut IPCC AR6 untuk zonasi perlindungan &amp; koridor migrasi.</p>
+      </div>
+      <div>
+        <div class="pub-metrics">
+          <span class="pub-metric">OA 94,50% · Kappa 0,8787</span>
+          <span class="pub-metric">63,06 ha Kritis</span>
+          <span class="pub-metric">418,98 ha Koridor</span>
+        </div>
+        <div class="hki-actions">
+          <a href="#projects" class="mini-pill" onclick="document.querySelector('[data-t=pp2]').click()">Lihat Peta HD di Proyek &darr;</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="pub-card reveal reveal-d2">
+      <div>
+        <div class="pub-tag">SINTA · PELAGICUS (First Author 2026)</div>
+        <h3 class="pub-title">Pemodelan Multi-Indeks Sentinel-2A dan Struktur Tegakan Mikro untuk Zonasi Karbon Biru Pulau Tunda</h3>
+        <div class="pub-authors">Fadli Kurnia Ramadhan* dkk. — Jurnal PELAGICUS (KKP RI) · + Presenter INCOMA 2025</div>
+        <p class="pub-desc">Pipeline Python &amp; GEE Sentinel-2A mengoreksi omisi dataset global GMW v3.0 di pulau kecil (0,00 &rarr; 12,56 ha), mengevaluasi NDVI/EVI/NDRE/MVI terhadap 41 pohon lapangan untuk zonasi karbon biru.</p>
+      </div>
+      <div>
+        <div class="pub-metrics">
+          <span class="pub-metric">MVI R&sup2; = 0,921</span>
+          <span class="pub-metric">0,00 &rarr; 12,56 ha</span>
+          <span class="pub-metric">301,4 t CO&#8322;e</span>
+        </div>
+        <div class="hki-actions">
+          <a href="https://drive.google.com/file/d/14LqJ8rC9WxbSbTsHKh43ZK79q8k95PXG/view?usp=sharing" target="_blank" rel="noopener" class="mini-pill">Sertifikat INCOMA &amp; SMMI &nearr;</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="cert-title reveal" style="margin-bottom:1.5rem;">
+    <span>3 Hak Kekayaan Intelektual (HKI) Resmi Kementerian Hukum RI / DJKI</span>
+    <span style="font-size:12px;font-family:var(--fb);color:var(--mu);font-weight:500;">Klik sertifikat untuk perbesar penuh</span>
+  </div>
+
+  <div class="hki-grid">
+    <article class="hki-card reveal">
+      <div class="hki-img"><img src="assets/hki_glb.jpg" alt="Surat Pencatatan Ciptaan HKI Program Komputer Global-Lit Bridge No. 001612817" loading="lazy"></div>
+      <div class="hki-body">
+        <div class="hki-no">HKI #1 · No. Pencatatan 001612817 · 11 Nov 2026</div>
+        <h3 class="hki-title">Sistem Global-Lit Bridge Platform Literasi UPI</h3>
+        <p class="hki-desc">Program Komputer (EC002026227955) — Learning Management System (LMS) kolaborasi lintas negara Indonesia, Thailand, &amp; Australia dengan 15+ modul trilingual &amp; kode kelas siswa.</p>
+        <div class="hki-actions">
+          <a href="https://global-lit-brigde.com/" target="_blank" rel="noopener" class="mini-pill">Buka LMS Live &nearr;</a>
+          <a href="https://drive.google.com/file/d/1SOGn-RANsDWxTsBq3ehEXJjNvtjPjdOo/view?usp=sharing" target="_blank" rel="noopener" class="mini-pill">Sertifikat PDF &nearr;</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="hki-card reveal reveal-d1">
+      <div class="hki-img"><img src="assets/hki_lit.jpg" alt="Surat Pencatatan Ciptaan HKI Program Komputer WebGIS Literasi SD No. 001612795" loading="lazy"></div>
+      <div class="hki-body">
+        <div class="hki-no">HKI #2 · No. Pencatatan 001612795 · 11 Nov 2026</div>
+        <h3 class="hki-title">Sistem Informasi Geografis Prediktif (WebGIS) Literasi SD</h3>
+        <p class="hki-desc">Program Komputer (EC002026227947) — Platform WebGIS pemetaan spasial &amp; analitik prediktif literasi Sekolah Dasar Kota Serang berbasis Leaflet.js &amp; Esri Satellite (EPSG:4326).</p>
+        <div class="hki-actions">
+          <a href="https://literasi-sd.com/" target="_blank" rel="noopener" class="mini-pill">Buka WebGIS Live &nearr;</a>
+          <a href="https://drive.google.com/file/d/1ZaZYWCZYYra8rueGWLWjNpn5GNa7zJe-/view?usp=sharing" target="_blank" rel="noopener" class="mini-pill">Sertifikat PDF &nearr;</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="hki-card reveal reveal-d2">
+      <div class="hki-img"><img src="assets/hki_poster.jpg" alt="Surat Pencatatan Ciptaan HKI Poster Pendidikan Karakter Digital No. 000575751" loading="lazy"></div>
+      <div class="hki-body">
+        <div class="hki-no">HKI #3 · No. Pencatatan 000575751 · 2 Jan 2024</div>
+        <h3 class="hki-title">Poster — Membentuk Karakter Melalui Pendidikan Era Digital</h3>
+        <p class="hki-desc">Karya Cipta Poster (EC00202400382) — Tercatat resmi pada Direktorat Jenderal Kekayaan Intelektual (DJKI) Kemenkumham RI dengan masa perlindungan 50 tahun.</p>
+        <div class="hki-actions">
+          <a href="https://drive.google.com/file/d/1CwAPC5SSr1NHSdqH-ozplbROON5LicEx/view?usp=sharing" target="_blank" rel="noopener" class="mini-pill">Sertifikat PDF &nearr;</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ========== 03 — SKILLS, CERTIFICATIONS & AWARDS ========== -->
+<section id="skills" aria-label="Keahlian, sertifikasi dan penghargaan">
+  <p class="sec-eyebrow">03 — Skills, Certifications &amp; Honors</p>
+  <h2 class="sec-title reveal">Technical <span>Toolkit</span> &amp; Sertifikasi</h2>
+
   <div class="skills-layout">
-    <div class="reveal">
-      <div class="skill-cats">
-        <div class="sk-cat">
-          <div class="sk-cat-head"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Bahasa Pemrograman</div>
-          <div class="sk-tags"><span class="sk-tag">Python</span><span class="sk-tag">HTML / CSS</span><span class="sk-tag">JavaScript</span><span class="sk-tag">C++</span><span class="sk-tag">.NET</span><span class="sk-tag">Node.js</span><span class="sk-tag">SQL</span></div>
+    <div class="skill-cats reveal">
+      <div class="sk-cat">
+        <div class="sk-cat-head"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg>GIS, Remote Sensing &amp; WebGIS</div>
+        <div class="sk-tags">
+          <span class="sk-tag">ArcGIS Pro</span><span class="sk-tag">QGIS</span><span class="sk-tag">Google Earth Engine</span><span class="sk-tag">Leaflet.js</span><span class="sk-tag">Delft3D-FLOW 2DH</span><span class="sk-tag">Sentinel-2 &amp; Landsat</span><span class="sk-tag">Random Forest SDB</span><span class="sk-tag">CMIP6 &amp; ECCI Modeling</span><span class="sk-tag">Kartografi Digital</span>
         </div>
-        <div class="sk-cat">
-          <div class="sk-cat-head"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Data &amp; Analitik</div>
-          <div class="sk-tags"><span class="sk-tag">Data Analysis</span><span class="sk-tag">Data Visualization</span><span class="sk-tag">Machine Learning</span><span class="sk-tag">MySQL</span><span class="sk-tag">Jupyter Notebook</span><span class="sk-tag">Google Colab</span><span class="sk-tag">RapidMiner</span></div>
+      </div>
+      <div class="sk-cat">
+        <div class="sk-cat-head"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Python, AI &amp; Data Analytics</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Python (Pandas / Scikit-learn)</span><span class="sk-tag">Otomasi ETL</span><span class="sk-tag">SQL (PostgreSQL / BigQuery)</span><span class="sk-tag">R Statistics</span><span class="sk-tag">Altair RapidMiner (5&times;)</span><span class="sk-tag">Google Looker Studio</span><span class="sk-tag">AI-Assisted Dev (ChatGPT / Claude)</span><span class="sk-tag">NLP &amp; ABSA</span><span class="sk-tag">MS Excel Lanjutan</span>
         </div>
-        <div class="sk-cat">
-          <div class="sk-cat-head"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg>GIS &amp; Remote Sensing</div>
-          <div class="sk-tags"><span class="sk-tag">ArcGIS</span><span class="sk-tag">Google Earth Engine</span><span class="sk-tag">Geospasial Analysis</span><span class="sk-tag">Pemetaan Pesisir</span><span class="sk-tag">NDVI / NDWI</span></div>
+      </div>
+      <div class="sk-cat">
+        <div class="sk-cat-head"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Web Development, 3D &amp; UI/UX</div>
+        <div class="sk-tags">
+          <span class="sk-tag">JavaScript (ES6+)</span><span class="sk-tag">Node.js &amp; Express.js</span><span class="sk-tag">Three.js 3D Web</span><span class="sk-tag">HTML5 &amp; CSS3</span><span class="sk-tag">REST API &amp; Postman</span><span class="sk-tag">Neon Postgres</span><span class="sk-tag">Vercel &amp; GitHub</span><span class="sk-tag">Figma &amp; Canva</span>
         </div>
-        <div class="sk-cat">
-          <div class="sk-cat-head"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>IT Support &amp; Tools</div>
-          <div class="sk-tags"><span class="sk-tag">IT Troubleshooting</span><span class="sk-tag">Hardware Maintenance</span><span class="sk-tag">Network / WiFi Config</span><span class="sk-tag">GitHub</span><span class="sk-tag">VS Code</span><span class="sk-tag">Microsoft Excel</span></div>
+      </div>
+      <div class="sk-cat">
+        <div class="sk-cat-head"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>IT Operations &amp; Bahasa</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Hardware &amp; OS Maintenance</span><span class="sk-tag">LAN &amp; Wi-Fi Troubleshooting</span><span class="sk-tag">Pengawasan QC / K3</span><span class="sk-tag">Administrasi PDDIKTI</span><span class="sk-tag">Bahasa Indonesia (Native)</span><span class="sk-tag">English (TOEFL Prep 48 Jam UPI)</span>
         </div>
       </div>
     </div>
 
-    <!-- ============================================================
-         SERTIFIKASI — SEMUA FOTO SUDAH DIBERI LABEL JELAS
-         
-         CARA PAKAI:
-         1. Rename foto sertifikat kamu sesuai nama file di bawah
-         2. Taruh semua file di folder yang sama dengan index.html
-         3. Kalau foto belum ada, otomatis tampil icon merah (tidak error)
-         ============================================================ -->
-    <div class="reveal reveal-d2">
-
-      <!-- === BLOK 1: RAPIDMINER CERTIFICATIONS === -->
-      <div class="cert-block">
-        <div class="cert-title">Sertifikasi RapidMiner · Altair</div>
-        <div class="cert-cards">
-
-          <!-- CERT 1 ← rename foto kamu jadi: cert_data_eng.jpg -->
-          <div class="cert-card">
-            <div class="cert-img">
-              <img src="Cuplikan layar 2026-02-01 102127.png" alt="Data Engineering Master RapidMiner"
-                onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#F2EDE5,rgba(185,28,28,.08))';this.parentElement.innerHTML+='<svg style=\'margin:auto\' width=28 height=28 fill=none stroke=\'#B91C1C\' stroke-width=1.5 viewBox=\'0 0 24 24\'><rect x=2 y=3 width=20 height=14 rx=2/><line x1=8 y1=21 x2=16 y2=21/><line x1=12 y1=17 x2=12 y2=21/></svg>'">
-            </div>
-            <div class="cert-body">
-              <div class="cert-badge">Master · Verified</div>
-              <div class="cert-name">Data Engineering</div>
-              <div class="cert-level">Master Certification</div>
-              <div class="cert-year">RapidMiner · Altair Engineering</div>
-            </div>
+    <!-- BLOK 1: SERTIFIKASI NASIONAL AI, MAGANG & BAHASA 2026 -->
+    <div class="cert-block reveal">
+      <div class="cert-title">
+        <span>Sertifikasi Nasional AI, Magang &amp; Kompetensi Terbaru (2026)</span>
+        <a href="https://drive.google.com/drive/folders/1suZri8U2u6EWL9z2Lpy4mErSPsbfXQWm?usp=sharing" target="_blank" rel="noopener" class="mini-pill">Folder Semua Sertifikat &nearr;</a>
+      </div>
+      <div class="cert-cards">
+        <div class="cert-card">
+          <div class="cert-img contain"><img src="assets/cert_bnsp.jpg" alt="SK Hasil Uji Kompetensi Nasional BNSP Applied AI — KOMPETEN" loading="lazy"></div>
+          <div class="cert-body">
+            <div class="cert-badge">BNSP Nasional · KOMPETEN</div>
+            <div class="cert-name">Applied AI untuk Proses Data</div>
+            <div class="cert-level">SK No. 585/SK/LSP-DITEKINDO/XI/2026</div>
+            <div class="cert-year">LSP DITEKINDO / Dispora Jabar · Nov 2026</div>
           </div>
-
-          <!-- CERT 2 ← rename foto kamu jadi: cert_ml_master.jpg -->
-          <div class="cert-card">
-            <div class="cert-img">
-              <img src="Cuplikan layar 2026-02-01 104143.png" alt="Machine Learning Master RapidMiner"
-                onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#F2EDE5,rgba(185,28,28,.08))';this.parentElement.innerHTML+='<svg style=\'margin:auto\' width=28 height=28 fill=none stroke=\'#B91C1C\' stroke-width=1.5 viewBox=\'0 0 24 24\'><circle cx=12 cy=12 r=3/><path d=\'M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4\'/></svg>'">
-            </div>
-            <div class="cert-body">
-              <div class="cert-badge">Master · Verified</div>
-              <div class="cert-name">Machine Learning</div>
-              <div class="cert-level">Master Certification</div>
-              <div class="cert-year">RapidMiner · Altair Engineering</div>
-            </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img contain"><img src="assets/cert_caie.jpg" alt="Sertifikat Certified Artificial Intelligence Engineer CAIE Syntaxnesia" loading="lazy"></div>
+          <div class="cert-body">
+            <div class="cert-badge">AI Engineering · CAIE</div>
+            <div class="cert-name">Certified AI Engineer (CAIE)</div>
+            <div class="cert-level">6 Unit Kompetensi · 12 JPL (No. 1756)</div>
+            <div class="cert-year">Syntaxnesia · Nov 2026</div>
           </div>
-
-          <!-- CERT 3 ← rename foto kamu jadi: cert_ml_pro.jpg -->
-          <div class="cert-card">
-            <div class="cert-img">
-              <img src="Cuplikan layar 2026-02-01 104558.png" alt="Machine Learning Professional RapidMiner"
-                onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#F2EDE5,rgba(185,28,28,.08))';this.parentElement.innerHTML+='<svg style=\'margin:auto\' width=28 height=28 fill=none stroke=\'#B91C1C\' stroke-width=1.5 viewBox=\'0 0 24 24\'><circle cx=12 cy=12 r=3/><path d=\'M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4\'/></svg>'">
-            </div>
-            <div class="cert-body">
-              <div class="cert-badge">Professional · Verified</div>
-              <div class="cert-name">Machine Learning</div>
-              <div class="cert-level">Professional Certification</div>
-              <div class="cert-year">RapidMiner · Altair Engineering</div>
-            </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img contain"><img src="assets/cert_brin.jpg" alt="Sertifikat Magang MBKM BRIN Nilai A 95,00 BSrE" loading="lazy"></div>
+          <div class="cert-body">
+            <div class="cert-badge">MBKM Riset · Nilai A (95,00)</div>
+            <div class="cert-name">Asisten Peneliti — BRIN</div>
+            <div class="cert-level">900 Jam · TT Elektronik BSrE</div>
+            <div class="cert-year">BRIN Cibinong · Agu – Des 2026</div>
           </div>
-
-          <!-- CERT 4 ← rename foto kamu jadi: cert_app_master.jpg -->
-          <div class="cert-card">
-            <div class="cert-img">
-              <img src="Cuplikan layar 2026-02-01 100250.png" alt="Applications Use Cases Master RapidMiner"
-                onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#F2EDE5,rgba(185,28,28,.08))';this.parentElement.innerHTML+='<svg style=\'margin:auto\' width=28 height=28 fill=none stroke=\'#B91C1C\' stroke-width=1.5 viewBox=\'0 0 24 24\'><path d=\'M12 2a7 7 0 017 7c0 3.87-7 13-7 13S5 12.87 5 9a7 7 0 017-7z\'/><circle cx=12 cy=9 r=2.5/></svg>'">
-            </div>
-            <div class="cert-body">
-              <div class="cert-badge">Master · Verified</div>
-              <div class="cert-name">Applications &amp; Use Cases</div>
-              <div class="cert-level">Master Certification</div>
-              <div class="cert-year">RapidMiner · Altair Engineering</div>
-            </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img contain"><img src="assets/cert_gandasari.jpg" alt="Sertifikat Magang MBKM PT Gandasari Group Investama Nilai A 93" loading="lazy"></div>
+          <div class="cert-body">
+            <div class="cert-badge">MBKM Industri · Nilai A (93)</div>
+            <div class="cert-name">PT Gandasari Group Investama</div>
+            <div class="cert-level">Data Analyst, IT Support &amp; PIC (900 Jam)</div>
+            <div class="cert-year">Bojonegara, Serang · Feb – Mei 2026</div>
           </div>
-
-          <!-- CERT 5 ← rename foto kamu jadi: cert_app_pro.jpg -->
-          <div class="cert-card">
-            <div class="cert-img">
-              <img src="Cuplikan layar 2026-02-01 101814.png" alt="Applications Use Cases Professional RapidMiner"
-                onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#F2EDE5,rgba(185,28,28,.08))';this.parentElement.innerHTML+='<svg style=\'margin:auto\' width=28 height=28 fill=none stroke=\'#B91C1C\' stroke-width=1.5 viewBox=\'0 0 24 24\'><path d=\'M12 2a7 7 0 017 7c0 3.87-7 13-7 13S5 12.87 5 9a7 7 0 017-7z\'/><circle cx=12 cy=9 r=2.5/></svg>'">
-            </div>
-            <div class="cert-body">
-              <div class="cert-badge">Professional · Verified</div>
-              <div class="cert-name">Applications &amp; Use Cases</div>
-              <div class="cert-level">Professional Certification</div>
-              <div class="cert-year">RapidMiner · Altair Engineering</div>
-            </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img contain"><img src="assets/cert_vinix7.jpg" alt="Sertifikat MSIB Batch 5 PT Vinix Seven Aurum Web dan UI UX Developer" loading="lazy"></div>
+          <div class="cert-body">
+            <div class="cert-badge">MSIB Batch 5 · 10 Kompetensi</div>
+            <div class="cert-name">Web &amp; UI/UX Developer</div>
+            <div class="cert-level">No. 0771/CERT/VINIX7/XI/2026</div>
+            <div class="cert-year">PT Vinix Seven Aurum · Agu – Des 2026</div>
           </div>
-
-          <!-- CERT 6 ← rename foto kamu jadi: cert_excel.jpg -->
-          <div class="cert-card">
-            <div class="cert-img">
-              <img src="excel.jpg" alt="Microsoft Excel Prakerja"
-                onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#F2EDE5,rgba(185,28,28,.08))';this.parentElement.innerHTML+='<svg style=\'margin:auto\' width=28 height=28 fill=none stroke=\'#B91C1C\' stroke-width=1.5 viewBox=\'0 0 24 24\'><rect x=2 y=3 width=20 height=14 rx=2/><line x1=8 y1=21 x2=16 y2=21/><line x1=12 y1=17 x2=12 y2=21/></svg>'">
-            </div>
-            <div class="cert-body">
-              <div class="cert-badge">Prakerja · Nilai 95</div>
-              <div class="cert-name">Microsoft Excel</div>
-              <div class="cert-level">Sangat Baik · 15 Jam Belajar</div>
-              <div class="cert-year">Karier.mu · Mudicom · Jun 2024</div>
-            </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img contain"><img src="assets/cert_karirnex.jpg" alt="Sertifikat Bootcamp Data Analyst Predikat Expert Karirnex 2026" loading="lazy"></div>
+          <div class="cert-body">
+            <div class="cert-badge">Bootcamp · Predikat EXPERT</div>
+            <div class="cert-name">Data Analyst Intensive</div>
+            <div class="cert-level">Excel, SQL BigQuery, Python &amp; Looker</div>
+            <div class="cert-year">Karirnex · Mei 2026</div>
           </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img contain"><img src="assets/cert_toefl.jpg" alt="Sertifikat Short Course TOEFL Preparation 48 Jam Balai Bahasa UPI" loading="lazy"></div>
+          <div class="cert-body">
+            <div class="cert-badge">Bahasa Inggris · 48 Jam</div>
+            <div class="cert-name">Short Course TOEFL Preparation</div>
+            <div class="cert-level">Listening, Structure &amp; Reading (No. 5201)</div>
+            <div class="cert-year">Balai Bahasa UPI · Nov 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
 
+    <!-- BLOK 2: 5x ALTAIR RAPIDMINER & PELATIHAN TEKNIS -->
+    <div class="cert-block reveal">
+      <div class="cert-title"><span>5&times; Altair RapidMiner Internasional &amp; Pelatihan Data</span></div>
+      <div class="cert-cards">
+        <div class="cert-card">
+          <div class="cert-img"><img src="Cuplikan layar 2026-02-01 102127.png" alt="Data Engineering Master Certification Altair RapidMiner" loading="lazy"></div>
+          <div class="cert-body"><div class="cert-badge">Internasional · Master</div><div class="cert-name">Data Engineering</div><div class="cert-level">Master Certification</div><div class="cert-year">Altair RapidMiner · 2026</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img"><img src="Cuplikan layar 2026-02-01 104143.png" alt="Machine Learning Master Certification Altair RapidMiner" loading="lazy"></div>
+          <div class="cert-body"><div class="cert-badge">Internasional · Master</div><div class="cert-name">Machine Learning</div><div class="cert-level">Master Certification</div><div class="cert-year">Altair RapidMiner · 2026</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img"><img src="Cuplikan layar 2026-02-01 104558.png" alt="Machine Learning Professional Certification Altair RapidMiner" loading="lazy"></div>
+          <div class="cert-body"><div class="cert-badge">Internasional · Professional</div><div class="cert-name">Machine Learning</div><div class="cert-level">Professional Certification</div><div class="cert-year">Altair RapidMiner · 2026</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img"><img src="Cuplikan layar 2026-02-01 100250.png" alt="Applications and Use Cases Master Altair RapidMiner" loading="lazy"></div>
+          <div class="cert-body"><div class="cert-badge">Internasional · Master</div><div class="cert-name">Applications &amp; Use Cases</div><div class="cert-level">Master Certification</div><div class="cert-year">Altair RapidMiner · 2026</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img"><img src="Cuplikan layar 2026-02-01 101814.png" alt="Applications and Use Cases Professional Altair RapidMiner" loading="lazy"></div>
+          <div class="cert-body"><div class="cert-badge">Internasional · Professional</div><div class="cert-name">Applications &amp; Use Cases</div><div class="cert-level">Professional Certification</div><div class="cert-year">Altair RapidMiner · 2026</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img contain"><img src="excel.jpg" alt="Microsoft Excel Prakerja Nilai 95 Sangat Baik" loading="lazy"></div>
+          <div class="cert-body"><div class="cert-badge">Prakerja · Nilai 95</div><div class="cert-name">Microsoft Excel Perkantoran</div><div class="cert-level">Sangat Baik · + DQLab R &amp; Codepolitan JS</div><div class="cert-year">Karier.mu · 2024–2026</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOK 3: PRESTASI, KOMPETISI & AKADEMIK -->
+    <div class="cert-block reveal">
+      <div class="cert-title"><span>Prestasi Akademik, Kompetisi &amp; Organisasi</span></div>
+      <div class="cert-cards" style="margin-bottom:1.5rem;">
+        <div class="cert-card">
+          <div class="cert-img"><img src="ASIK 2.png" alt="Sertifikat Juara 1 ASIK V 2025 UPI Serang" loading="lazy"></div>
+          <div class="cert-body"><div class="cert-badge">Juara 1 · Back-to-Back</div><div class="cert-name">ASIK V — Kompetisi SIK</div><div class="cert-level">No. 601/UN40.C5/KM.07.00/2025</div><div class="cert-year">UPI Serang · 27 Nov 2025</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img"><img src="ASIK 1.png" alt="Sertifikat Juara 1 ASIK IV 2024 Platform TNUK" loading="lazy"></div>
+          <div class="cert-body"><div class="cert-badge">Juara 1 · Konservasi TNUK</div><div class="cert-name">ASIK IV — Kompetisi SIK</div><div class="cert-level">Platform Pemantauan Temporal TNUK</div><div class="cert-year">UPI Serang · 29 Nov 2024</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img"><img src="Cuplikan layar 2026-02-01 114146.png" alt="Sertifikat Asisten Dosen Penginderaan Jauh dan Sumberdaya Pesisir UPI" loading="lazy"></div>
+          <div class="cert-body"><div class="cert-badge">Asisten Dosen · 150+ Mhs</div><div class="cert-name">Remote Sensing &amp; GIS TA</div><div class="cert-level">No. B-184/UN40.C5/PK.02.02/2026</div><div class="cert-year">UPI Serang · 2025/2026</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img"><img src="ppk.png" alt="Sertifikat Penerima Hibah Nasional PPK Ormawa Kemendikbudristek RI 2025" loading="lazy"></div>
+          <div class="cert-body"><div class="cert-badge">Hibah Nasional · Kemdiktisaintek</div><div class="cert-name">PPK Ormawa Desa Domas</div><div class="cert-level">No. 4421/B2/KM.01.01/2025</div><div class="cert-year">Jul – Nov 2025</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img"><img src="dp.png" alt="Sertifikat Ketua Umum Dewan Perwakilan HIMATASKA 2025-2026" loading="lazy"></div>
+          <div class="cert-body"><div class="cert-badge">Ketua Umum · 42 Dewan</div><div class="cert-name">DP HIMATASKA (Dhanadyaksa)</div><div class="cert-level">No. B-372/UN40.C5/KM.04.01/2025</div><div class="cert-year">UPI Serang · 2025 – 2026</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img"><img src="SERTIFIKAT INCOMA 2025.zip - 24.png" alt="Sertifikat Presenter INCOMA 2025 Indonesian Conference of Maritime" loading="lazy"></div>
+          <div class="cert-body"><div class="cert-badge">Presenter Konferensi</div><div class="cert-name">INCOMA 2025 UPI</div><div class="cert-level">Analisis Bibliometrik Aplikasi Nelayan</div><div class="cert-year">UPI Serang · 2025</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img"><img src="45.jpg" alt="Sertifikat Ketua Pelaksana Desa Binaan Pulo Panjang 2024" loading="lazy"></div>
+          <div class="cert-body"><div class="cert-badge">Ketua Pelaksana · LANAL Banten</div><div class="cert-name">Desa Binaan Pulo Panjang</div><div class="cert-level">700+ Bibit Mangrove &amp; Edukasi Pesisir</div><div class="cert-year">HIMATASKA UPI · Des 2024</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-img"><img src="KMMI.png" alt="Delegasi Seminar Maritim Mahasiswa Indonesia I Marinefest 2024" loading="lazy"></div>
+          <div class="cert-body"><div class="cert-badge">Delegasi Nasional</div><div class="cert-name">SMMI I · Marinefest 2024</div><div class="cert-level">KEMENKOMARVES &amp; DKP Banten</div><div class="cert-year">2024 · + Ekologi Laut Wajar.id</div></div>
         </div>
       </div>
 
-      <!-- === BLOK 2: AKADEMIK & KEPEMIMPINAN === -->
-      <div class="cert-block">
-        <div class="cert-title">Akademik &amp; Kepemimpinan</div>
-        <div class="cert-cards">
-
-          <!-- CERT 7 ← rename foto kamu jadi: cert_ta_upi.jpg -->
-          <div class="cert-card">
-            <div class="cert-img">
-              <img src="Cuplikan layar 2026-02-01 114146.png" alt="Asisten Dosen Remote Sensing UPI 2026"
-                onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#F2EDE5,rgba(185,28,28,.08))';this.parentElement.innerHTML+='<svg style=\'margin:auto\' width=28 height=28 fill=none stroke=\'#B91C1C\' stroke-width=1.5 viewBox=\'0 0 24 24\'><path d=\'M22 10v6M2 10l10-5 10 5-10 5z\'/><path d=\'M6 12v5c3 3 9 3 12 0v-5\'/></svg>'">
-            </div>
-            <div class="cert-body">
-              <div class="cert-badge">UPI Serang</div>
-              <div class="cert-name">Asisten Dosen Remote Sensing</div>
-              <div class="cert-level">Certificate of Appreciation</div>
-              <div class="cert-year">UPI · Tahun Akademik 2025/2026</div>
-            </div>
-          </div>
-
-          <!-- CERT 8 ← rename foto kamu jadi: cert_ppk_kemendikbud.jpg -->
-          <div class="cert-card">
-            <div class="cert-img">
-              <img src="ppk.png" alt="PPK Ormawa Kemendikbud 2025"
-                onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#F2EDE5,rgba(185,28,28,.08))';this.parentElement.innerHTML+='<svg style=\'margin:auto\' width=28 height=28 fill=none stroke=\'#B91C1C\' stroke-width=1.5 viewBox=\'0 0 24 24\'><path d=\'M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z\'/><polyline points=\'9 22 9 12 15 12 15 22\'/></svg>'">
-            </div>
-            <div class="cert-body">
-              <div class="cert-badge">Kemendikbud RI</div>
-              <div class="cert-name">PPK Ormawa 2025</div>
-              <div class="cert-level">Tim Pelaksana · Program Nasional</div>
-              <div class="cert-year">14 Jul – 14 Nov 2025</div>
-            </div>
-          </div>
-
-          <!-- CERT 9 ← rename foto kamu jadi: cert_ketua_himataska.jpg -->
-          <div class="cert-card">
-            <div class="cert-img">
-              <img src="dp.png" alt="Ketua Umum DPW HIMATASKA 2025"
-                onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#F2EDE5,rgba(185,28,28,.08))';this.parentElement.innerHTML+='<svg style=\'margin:auto\' width=28 height=28 fill=none stroke=\'#B91C1C\' stroke-width=1.5 viewBox=\'0 0 24 24\'><circle cx=12 cy=8 r=4/><path d=\'M6 20v-2a4 4 0 014-4h4a4 4 0 014 4v2\'/></svg>'">
-            </div>
-            <div class="cert-body">
-              <div class="cert-badge">Kepemimpinan</div>
-              <div class="cert-name">Ketua Umum DPW HIMATASKA</div>
-              <div class="cert-level">Parlemen Dhanadyaksa · UPI Serang</div>
-              <div class="cert-year">Periode 2025 – 2026</div>
-            </div>
-          </div>
-
-          <!-- CERT 10 ← rename foto kamu jadi: cert_desa_binaan.jpg -->
-          <div class="cert-card">
-            <div class="cert-img">
-              <img src="45.jpg" alt="Organizing Committee Desa Binaan 2024"
-                onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#F2EDE5,rgba(185,28,28,.08))';this.parentElement.innerHTML+='<svg style=\'margin:auto\' width=28 height=28 fill=none stroke=\'#B91C1C\' stroke-width=1.5 viewBox=\'0 0 24 24\'><path d=\'M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z\'/><polyline points=\'9 22 9 12 15 12 15 22\'/></svg>'">
-            </div>
-            <div class="cert-body">
-              <div class="cert-badge">Ketua Pelaksana</div>
-              <div class="cert-name">Desa Binaan 2024</div>
-              <div class="cert-level">Organizing Committee · Pulo Panjang</div>
-              <div class="cert-year">HIMATASKA · UPI Serang · 2024</div>
-            </div>
-          </div>
-
-          <!-- CERT 11 ← rename foto kamu jadi: cert_incoma_presenter.jpg -->
-          <div class="cert-card">
-            <div class="cert-img">
-              <img src="SERTIFIKAT INCOMA 2025.zip - 24.png" alt="Presenter INCOMA 2025 UPI"
-                onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#F2EDE5,rgba(185,28,28,.08))';this.parentElement.innerHTML+='<svg style=\'margin:auto\' width=28 height=28 fill=none stroke=\'#B91C1C\' stroke-width=1.5 viewBox=\'0 0 24 24\'><rect x=2 y=3 width=20 height=14 rx=2/><line x1=8 y1=21 x2=16 y2=21/><line x1=12 y1=17 x2=12 y2=21/></svg>'">
-            </div>
-            <div class="cert-body">
-              <div class="cert-badge">Presenter</div>
-              <div class="cert-name">INCOMA 2025</div>
-              <div class="cert-level">Indonesian Conference of Maritime</div>
-              <div class="cert-year">UPI Serang · 2025</div>
-            </div>
-          </div>
-
-          <!-- CERT 12 ← rename foto kamu jadi: cert_seminar_maritim.jpg -->
-          <div class="cert-card">
-            <div class="cert-img">
-              <img src="KMMI.png" alt="Peserta Seminar Maritim Indonesia 2024"
-                onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#F2EDE5,rgba(185,28,28,.08))';this.parentElement.innerHTML+='<svg style=\'margin:auto\' width=28 height=28 fill=none stroke=\'#B91C1C\' stroke-width=1.5 viewBox=\'0 0 24 24\'><path d=\'M2 20h20M4 20V10l8-6 8 6v10\'/></svg>'">
-            </div>
-            <div class="cert-body">
-              <div class="cert-badge">Peserta</div>
-              <div class="cert-name">Seminar Maritim Indonesia</div>
-              <div class="cert-level">MARINEFEST 2024 — Konferensi Nasional</div>
-              <div class="cert-year">KMMI · HIMATASKA UPI · 2024</div>
-            </div>
-          </div>
-
-          <!-- CERT 13 ← rename foto kamu jadi: cert_ekologi_laut.jpg -->
-          <div class="cert-card">
-            <div class="cert-img">
-              <img src="WAJAR.png" alt="Ekologi Laut Wajar.id 2025"
-                onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#F2EDE5,rgba(185,28,28,.08))';this.parentElement.innerHTML+='<svg style=\'margin:auto\' width=28 height=28 fill=none stroke=\'#B91C1C\' stroke-width=1.5 viewBox=\'0 0 24 24\'><path d=\'M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z\'/><circle cx=12 cy=10 r=2.5/></svg>'">
-            </div>
-            <div class="cert-body">
-              <div class="cert-badge">Selesai</div>
-              <div class="cert-name">Ekologi Laut</div>
-              <div class="cert-level">Kursus Online</div>
-              <div class="cert-year">Wajar.id · Mar 2025</div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- === BLOK 3: PENGHARGAAN (AWARDS) === -->
-      <div class="cert-block">
-        <div class="cert-title">Penghargaan &amp; Prestasi</div>
-        <div class="cert-cards">
-
-          <!-- AWARD CERT 1 ← rename foto kamu jadi: cert_asik_2024.jpg -->
-          <div class="cert-card">
-            <div class="cert-img">
-              <img src="ASIK 1.png" alt="Juara 1 ASIK IV 2024"
-                onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#F2EDE5,rgba(185,28,28,.08))';this.parentElement.innerHTML+='<svg style=\'margin:auto\' width=28 height=28 fill=none stroke=\'#B91C1C\' stroke-width=1.5 viewBox=\'0 0 24 24\'><path d=\'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\'/></svg>'">
-            </div>
-            <div class="cert-body">
-              <div class="cert-badge">🥇 Juara 1</div>
-              <div class="cert-name">ASIK IV — Kompetisi SIK</div>
-              <div class="cert-level">Platform Konservasi TNUK</div>
-              <div class="cert-year">UPI Serang · 29 Nov 2024</div>
-            </div>
-          </div>
-
-          <!-- AWARD CERT 2 ← rename foto kamu jadi: cert_asik_2025.jpg -->
-          <div class="cert-card">
-            <div class="cert-img">
-              <img src="ASIK 2.png" alt="Juara 1 ASIK V 2025"
-                onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#F2EDE5,rgba(185,28,28,.08))';this.parentElement.innerHTML+='<svg style=\'margin:auto\' width=28 height=28 fill=none stroke=\'#B91C1C\' stroke-width=1.5 viewBox=\'0 0 24 24\'><path d=\'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\'/></svg>'">
-            </div>
-            <div class="cert-body">
-              <div class="cert-badge">🥇 Juara 1</div>
-              <div class="cert-name">ASIK V — Kompetisi SIK</div>
-              <div class="cert-level">2 Tahun Berturut-turut!</div>
-              <div class="cert-year">UPI Serang · 27 Nov 2025</div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Award list ringkas -->
-      <div class="cert-title" style="margin-top:.5rem;">Penghargaan Lainnya</div>
       <div class="award-list">
-        <div class="award-item"><div class="award-icon-box"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div><div><div class="aw-name">Medali Perunggu Biologi Nasional</div><div class="aw-sub">Lomba Biologi Tingkat Nasional — 2022</div></div></div>
-        <div class="award-item"><div class="award-icon-box"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div><div class="aw-name">Danton Terbaik 1 Kota/Kab Sukabumi</div><div class="aw-sub">Kompetisi Kepemimpinan — 2023</div></div></div>
-        <div class="award-item"><div class="award-icon-box"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div><div><div class="aw-name">Peserta KSN Astronomi</div><div class="aw-sub">Kompetisi Sains Nasional — 2022</div></div></div>
-        <div class="award-item"><div class="award-icon-box"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div><div><div class="aw-name">Penerima Beasiswa Jenius</div><div class="aw-sub">Beasiswa Prestasi Akademik Nasional</div></div></div>
-        <div class="award-item"><div class="award-icon-box"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div><div class="aw-name">Anugerah Kemendikbud RI</div><div class="aw-sub">PPK Ormawa — Program Pemberdayaan Masyarakat 2025</div></div></div>
+        <div class="award-item"><div class="award-icon-box"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><div><div class="aw-name">Lulus Cepat 3,5 Tahun (7 Semester) — IPK 3,93 / 4,00</div><div class="aw-sub">Sarjana Sains (S.Si.) Sistem Informasi Kelautan UPI — Predikat Sangat Memuaskan (Des 2026)</div></div></div>
+        <div class="award-item"><div class="award-icon-box"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div><div><div class="aw-name">Penerima Beasiswa Jenius (2025)</div><div class="aw-sub">Beasiswa Prestasi Akademik Nasional untuk Mahasiswa Berprestasi</div></div></div>
+        <div class="award-item"><div class="award-icon-box"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div><div><div class="aw-name">Medali Perunggu Olimpiade Biologi Nasional &amp; Peserta KSN Astronomi</div><div class="aw-sub">Kompetisi Sains Tingkat Nasional (2022) · Danton Terbaik 1 Sukabumi (2023)</div></div></div>
+        <div class="award-item"><div class="award-icon-box"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div><div class="aw-name">Pelatihan Tambahan Terverifikasi (2024–2026)</div><div class="aw-sub">R Fundamental for Data Science (DQLab) · JavaScript Dasar (Codepolitan) · Ekologi Laut (Wajar.id)</div></div></div>
       </div>
-
     </div>
   </div>
 </section>
 
-<!-- ========== PROJECTS ========== -->
-<section id="projects" aria-label="Proyek">
-  <p class="sec-eyebrow">03 — Projects</p>
-  <h2 class="sec-title reveal">Karya &amp; <span>Proyek</span></h2>
+<!-- ========== 04 — PROJECTS (8 INTERACTIVE TABS) ========== -->
+<section id="projects" aria-label="Karya dan proyek live">
+  <p class="sec-eyebrow">04 — Featured Projects &amp; Research</p>
+  <h2 class="sec-title reveal">Karya &amp; <span>Proyek Live</span></h2>
+
   <div class="proj-tabs-wrap reveal" role="tablist">
-    <button class="ptab on" data-t="pp1" role="tab">TNUK Conservation</button>
-    <button class="ptab" data-t="pp2" role="tab">Pulau Tunda</button>
-    <button class="ptab" data-t="pp3" role="tab">Web Edukasi BMKG</button>
-    <button class="ptab" data-t="pp4" role="tab">Peta Kerang Hijau</button>
+    <button class="ptab on" data-t="pp1" role="tab" aria-selected="true">Maritim Cerdas BMKG</button>
+    <button class="ptab" data-t="pp2" role="tab" aria-selected="false">Riset BRIN &amp; Peta GIS</button>
+    <button class="ptab" data-t="pp3" role="tab" aria-selected="false">WebGIS Mangrove TNUK</button>
+    <button class="ptab" data-t="pp4" role="tab" aria-selected="false">SeaNergy Pulau Tunda</button>
+    <button class="ptab" data-t="pp5" role="tab" aria-selected="false">SuaraNelayan NLP</button>
+    <button class="ptab" data-t="pp6" role="tab" aria-selected="false">2 Aplikasi HKI</button>
+    <button class="ptab" data-t="pp7" role="tab" aria-selected="false">BodyWise &amp; TNUK ASIK</button>
+    <button class="ptab" data-t="pp8" role="tab" aria-selected="false">GIS Kerang &amp; Mayangan</button>
   </div>
 
-  <!-- ============================================================
-       TAB 1 — TNUK CONSERVATION
-       Screenshot website → ss_tnuk_main.jpg (gambar utama besar)
-       Foto dokumentasi → ss_tnuk_2.jpg s/d ss_tnuk_9.jpg
-       ============================================================ -->
+  <!-- TAB 1: MARITIM CERDAS BMKG MERAK (REBUILT V2 DES 2026) -->
   <div class="ppanel on" id="pp1">
     <div class="proj-meta">
       <div>
-        <div class="proj-cat">Web Geospasial Interaktif</div>
-        <div class="proj-h">Website Konservasi Taman Nasional Ujung Kulon</div>
-        <p class="proj-p">Membangun website konservasi interaktif berbasis HTML/CSS/JS untuk kawasan TNUK. Menampilkan data ekosistem, keanekaragaman hayati, dan geospasial pesisir untuk mendukung konservasi badak Jawa. Meraih <strong>Juara 1 ASIK IV 2024</strong>.</p>
-        <div class="proj-stack"><span class="ptag">HTML/CSS/JS</span><span class="ptag">ArcGIS</span><span class="ptag">GIS</span><span class="ptag">Data Geospasial</span></div>
+        <div class="proj-cat">Portal Edukasi 3D Interaktif &amp; Buku Digital · BMKG Merak</div>
+        <div class="proj-h">Maritim Cerdas — Portal Literasi Cuaca Maritim BMKG</div>
+        <p class="proj-p">Portal edukasi cuaca maritim &amp; mitigasi bencana kolaborasi Stasiun Meteorologi Maritim Kelas I Serang (BMKG Merak). Diperbarui total dengan maskot <strong>3D interaktif Cera (Three.js)</strong> yang memandu setiap seksi, simulasi gelombang laut &amp; kapal interaktif lengkap dengan <strong>lumba-lumba &amp; Orca melompat</strong>, kuis cuaca interaktif, 4 video edukasi, serta buku digital flipbook responsif penuh Desktop &amp; Mobile.</p>
+        <div class="proj-stack"><span class="ptag">Three.js 3D</span><span class="ptag">HTML5 / CSS3 / JS</span><span class="ptag">Interactive Canvas</span><span class="ptag">Digital Flipbook</span><span class="ptag">Vercel</span></div>
         <div class="proj-links">
-          <a href="#" class="proj-link-btn proj-link-placeholder" aria-disabled="true">
-            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Lihat Website
-          </a>
-          <span class="proj-link-note">http://konservasiujungkulon.korslet.site/</span>
+          <a href="https://maritim-cerdass.vercel.app/" class="proj-link-btn" target="_blank" rel="noopener">Buka Portal Live &nearr;</a>
+          <a href="https://heyzine.com/flip-book/6cf913dcc8.html" class="proj-link-btn secondary" target="_blank" rel="noopener">E-Book Flipbook &nearr;</a>
+          <a href="https://drive.google.com/file/d/1NbA9jXcAx7j3rDrmx_XWssXmT8nKSPyg/view?usp=sharing" class="proj-link-btn secondary" target="_blank" rel="noopener">PDF Buku &nearr;</a>
         </div>
       </div>
-      <div class="proj-dt">November 2024 · Juara 1 ASIK IV</div>
+      <div class="proj-dt">Rebuilt v2 · Des 2026<br>Kolaborasi BMKG Merak</div>
     </div>
-    <!-- GALLERY — ganti src dengan foto/screenshot asli kamu -->
-    <div class="gallery g-l1">
-      <div class="gi rs2"><img class="gallery-img" src="home.png" alt="Screenshot Website TNUK" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1548092372-0d1bd40894a3?w=800&q=80'"><div class="gi-cap">Screenshot Website TNUK</div></div>
-      <div class="gi"><img class="gallery-img" src="ekosistem.png" alt="Peta GIS TNUK" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=500&q=80'"><div class="gi-cap">Ekosistem Pesisir</div></div>
-      <div class="gi"><img class="gallery-img" src="lamun.png" alt="Ekosistem Mangrove" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1562679299-a2c80706f5ea?w=500&q=80'"><div class="gi-cap">Ekosistem Lamun</div></div>
-      <div class="gi"><img class="gallery-img" src="fauna.png" alt="Data Biodiversitas" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1518399104492-f6fbe7c4f770?w=500&q=80'"><div class="gi-cap">Fauna</div></div>
-      <div class="gi"><img class="gallery-img" src="wilayah.png" alt="Pantai TNUK" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&q=80'"><div class="gi-cap">Pantai TNUK</div></div>
-      <div class="gi"><img class="gallery-img" src="wilayah2.png" alt="Dashboard Web" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=500&q=80'"><div class="gi-cap">Lokasi TNUK</div></div>
-      <div class="gi"><img class="gallery-img" src="sejarah.png" alt="Terumbu Karang" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=500&q=80'"><div class="gi-cap">Sejarah TNUK</div></div>
-      <div class="gi"><img class="gallery-img" src="cam.png" alt="Peta Sebaran" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=500&q=80'"><div class="gi-cap">Kamera Cerdas</div></div>
-      <div class="gi"><img class="gallery-img" src="cam2.png" alt="Interaktif Map" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1432958576632-8a39f6b97dc7?w=500&q=80'"><div class="gi-cap">Kamera Cerdas</div></div>
-      <div class="gi"><img class="gallery-img" src="tkarang.png" alt="UI Website" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80'"><div class="gi-cap">Data Terumbu Karang</div></div>
-            <div class="gi"><img class="gallery-img" src="mangrv.png" alt="UI Website" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80'"><div class="gi-cap">Data Mangrove</div></div>
+    <div class="gallery g-bento-4">
+      <div class="gi rs2 contain"><img class="gallery-img" src="assets/proj_maritim_poster.jpg" alt="Poster Showcase Maritim Cerdas BMKG Merak v2 Desktop & Mobile"><div class="gi-cap">Poster Showcase — Maritim Cerdas v2 (Desktop &amp; Mobile)</div></div>
+      <div class="gi"><img class="gallery-img" src="assets/proj_maritim_hero.jpg" alt="Hero Interaktif Maritim Cerdas dengan Lumba-lumba & Orca Melompat"><div class="gi-cap">Hero Interaktif — Gelombang, Kapal, Lumba-lumba &amp; Orca</div></div>
+      <div class="gi"><img class="gallery-img" src="assets/proj_maritim_cera.jpg" alt="Panggung 3D Interaktif Maskot Cera Three.js"><div class="gi-cap">Panggung 3D Interaktif — Maskot Cera (Three.js)</div></div>
+      <div class="gi contain"><img class="gallery-img" src="assets/proj_maritim_mobile.jpg" alt="Tampilan Mobile Responsif Maritim Cerdas"><div class="gi-cap">Tampilan Mobile Responsif (0px Overflow)</div></div>
+      <div class="gi"><img class="gallery-img" src="assets/real_bmkg_visit.jpg" alt="Dokumentasi Audiensi Langsung di BMKG Merak"><div class="gi-cap">Audiensi Langsung bersama Stasiun Meteorologi Maritim Merak</div></div>
     </div>
   </div>
 
-  <!-- ============================================================
-       TAB 2 — PULAU TUNDA
-       Screenshot → ss_tunda_main.jpg, ss_tunda_2.jpg dst
-       ============================================================ -->
+  <!-- TAB 2: RISET BRIN, SKRIPSI & 3 PUBLIKASI -->
   <div class="ppanel" id="pp2">
     <div class="proj-meta">
       <div>
-        <div class="proj-cat">Web Geospasial Interaktif</div>
-        <div class="proj-h">Website Konservasi Pulau Tunda, Banten</div>
-        <p class="proj-p">Mengembangkan web konservasi interaktif khusus ekosistem mangrove Pulau Tunda, Banten. Mengintegrasikan data lapangan ke visualisasi web termasuk peta sebaran mangrove dari citra Google Earth Engine.</p>
-        <div class="proj-stack"><span class="ptag">HTML/CSS/JS</span><span class="ptag">Google Earth Engine</span><span class="ptag">ArcGIS</span><span class="ptag">Field Research</span></div>
+        <div class="proj-cat">Geospatial AI, Hidrodinamika &amp; 3 Publikasi Ilmiah (Scopus Q2 &amp; SINTA)</div>
+        <div class="proj-h">Riset Nasional BRIN — Teluk Saleh, Pontang &amp; Pulau Tunda</div>
+        <p class="proj-p">Integrasi riset skripsi &amp; magang MBKM BRIN (Nilai A / 95,00): <strong>(1) Teluk Saleh (Scopus Q2 JCC)</strong> — 26 tahun Landsat/Sentinel-2 RF SDB, Delft3D-FLOW 2DH + TPXO10, OLS–LOOCV R&sup2; = 0,9176, 3D ECCI &amp; CMIP6; <strong>(2) Pontang (SINTA JGRS)</strong> — Random Forest OA 94,50% &amp; zonasi SLR IPCC AR6 hingga 2100; <strong>(3) Pulau Tunda (SINTA PELAGICUS)</strong> — koreksi omisi GMW v3.0 (0,00 &rarr; 12,56 ha) &amp; zonasi karbon biru 301,4 t CO&#8322;e.</p>
+        <div class="proj-stack"><span class="ptag">Google Earth Engine</span><span class="ptag">Python &amp; Scikit-learn</span><span class="ptag">Delft3D-FLOW 2DH</span><span class="ptag">ArcGIS Pro &amp; QGIS</span><span class="ptag">CMIP6 / IPCC AR6</span></div>
         <div class="proj-links">
-          <a href="#" class="proj-link-btn proj-link-placeholder" aria-disabled="true">
-            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Lihat Website
-          </a>
-          <span class="proj-link-note">https://vercel.com/fadli-bytes-projects/frontend-ikan-app/H2qofZi18ahnUUxMvEqfyUkERQc5</span>
+          <a href="https://drive.google.com/file/d/1NHpJ8xb4lrC9WMXFmtXZH6zXbE6FAm0K/view?usp=sharing" class="proj-link-btn" target="_blank" rel="noopener">Manuskrip Scopus Q2 &nearr;</a>
+          <a href="https://drive.google.com/file/d/1ddVTv-Tqh3jzMdO3GUM7kiY6xsyur10U/view?usp=sharing" class="proj-link-btn secondary" target="_blank" rel="noopener">Deck Portofolio GIS/AI &nearr;</a>
+          <a href="https://drive.google.com/drive/folders/1Zhl-Y79rQlkpDvGu4oMh0A1i7Tb54VbL?usp=sharing" class="proj-link-btn secondary" target="_blank" rel="noopener">Folder Naskah &amp; Peta &nearr;</a>
         </div>
       </div>
-      <div class="proj-dt">Maret 2025</div>
+      <div class="proj-dt">Agu – Des 2026<br>BRIN Nilai A (95,00)</div>
     </div>
-    <div class="gallery g-l2">
-      <div class="gi cs2"><img class="gallery-img" src="Admin.png" alt="Screenshot Website Pulau Tunda" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=900&q=80'"><div class="gi-cap">Login Admin</div></div>
-      <div class="gi"><img class="gallery-img" src="haladmin.png" alt="Mangrove" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1518389324034-5b834e5e5c4b?w=400&q=80'"><div class="gi-cap">Dashboard Admin</div></div>
-      <div class="gi"><img class="gallery-img" src="Register.png" alt="Peta GEE" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80'"><div class="gi-cap">Register User</div></div>
-      <div class="gi"><img class="gallery-img" src="homeUser.png" alt="Survey Lapangan" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1498623116890-37e912163d5d?w=400&q=80'"><div class="gi-cap">Tampilan Home</div></div>
-      <div class="gi"><img class="gallery-img" src="homeUser1.png" alt="Terumbu Karang" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1574781330855-d0db8cc6a79c?w=400&q=80'"><div class="gi-cap">Tampilan Home</div></div>
-      <div class="gi"><img class="gallery-img" src="mangrove.png" alt="Data Lapangan" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1527004013197-933b38b7c96f?w=400&q=80'"><div class="gi-cap">Data Lamun, Terumbu dan mMangrove</div></div>
-      <div class="gi"><img class="gallery-img" src="zpi.png" alt="Peta Sebaran" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1548669578-d56ee57a2bd2?w=400&q=80'"><div class="gi-cap">ZPI</div></div>
-      <div class="gi"><img class="gallery-img" src="prediksi.png" alt="Dashboard" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=400&q=80'"><div class="gi-cap">Prediksi Mangrove</div></div>
-      <div class="gi"><img class="gallery-img" src="kamera.png" alt="Pantai" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=400&q=80'"><div class="gi-cap">Kamera Cerdas</div></div>
-      <div class="gi"><img class="gallery-img" src="ai.png" alt="Interaktif" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&q=80'"><div class="gi-cap">AI</div></div>
+    <div class="gallery g-bento-6">
+      <div class="gi contain"><img class="gallery-img" src="assets/res_delft.jpg" alt="Simulasi Hidrodinamika Delft3D-FLOW 2DH Teluk Saleh 2000-2025"><div class="gi-cap">Delft3D-FLOW 2DH — Arus &amp; Pasang Surut Teluk Saleh</div></div>
+      <div class="gi contain"><img class="gallery-img" src="assets/res_ecci.jpg" alt="Visualisasi 3D Batimetri SDB dan Indeks Daya Dukung ECCI Teluk Saleh"><div class="gi-cap">3D SDB Bathymetry &amp; Daya Dukung ECCI (Teluk Saleh)</div></div>
+      <div class="gi contain"><img class="gallery-img" src="assets/res_zonasi.jpg" alt="Peta Zonasi Adaptif 6 Kelas CMIP6 2026-2060"><div class="gi-cap">Zonasi Pengelolaan Adaptif CMIP6 (2026–2060)</div></div>
+      <div class="gi contain"><img class="gallery-img" src="assets/res_pontang_dyn.jpg" alt="Dinamika Sebaran Mangrove Pontang 2020-2026 Random Forest OA 94.50%"><div class="gi-cap">JGRS Pontang — Dinamika Mangrove Sentinel-2 (OA 94,50%)</div></div>
+      <div class="gi contain"><img class="gallery-img" src="assets/res_pontang_zone.jpg" alt="Peta Zona Prioritas Konservasi Mangrove Pontang IPCC AR6 2100"><div class="gi-cap">JGRS Pontang — Zona Prioritas SLR IPCC AR6 (2026–2100)</div></div>
+      <div class="gi contain"><img class="gallery-img" src="assets/res_tunda_carb.jpg" alt="Peta AGB Karbon Biru dan Zonasi Pulau Tunda PELAGICUS"><div class="gi-cap">PELAGICUS Pulau Tunda — Zonasi Karbon Biru (301,4 t CO&#8322;e)</div></div>
+      <div class="gi contain"><img class="gallery-img" src="assets/res_tunda_idx.jpg" alt="Pemetaan Multi-Indeks Sentinel-2A Pulau Tunda MVI R2 0.921"><div class="gi-cap">PELAGICUS — Multi-Indeks Sentinel-2A (MVI R&sup2; = 0,921)</div></div>
+      <div class="gi"><img class="gallery-img" src="assets/brin_pres.jpg" alt="Presentasi Teknis Hasil Riset Geospasial di BRIN Cibinong"><div class="gi-cap">Presentasi Teknis Riset di BRIN Cibinong</div></div>
+      <div class="gi"><img class="gallery-img" src="assets/brin_meet.jpg" alt="Diskusi Tim Peneliti Geospasial BRIN Cibinong"><div class="gi-cap">Diskusi Riset bersama Tim Peneliti BRIN</div></div>
     </div>
   </div>
 
-  <!-- ============================================================
-       TAB 3 — BMKG
-       Screenshot → ss_bmkg_main.jpg, ss_bmkg_2.jpg dst
-       ============================================================ -->
+  <!-- TAB 3: WEBGIS MANGROVE UJUNG KULON 2019-2030 -->
   <div class="ppanel" id="pp3">
     <div class="proj-meta">
       <div>
-        <div class="proj-cat">Web Edukasi &amp; Buku Digital Interaktif</div>
-        <div class="proj-h">Web Edukasi BMKG — Meteorologi &amp; Klimatologi</div>
-        <p class="proj-p">Merancang dan mengembangkan web edukasi serta buku digital interaktif tentang BMKG. Menyajikan konten cuaca, iklim, dan geofisika untuk masyarakat umum secara informatif dan mudah dipahami.</p>
-        <div class="proj-stack"><span class="ptag">Web Design</span><span class="ptag">Interactive Book</span><span class="ptag">HTML/CSS/JS</span><span class="ptag">Data Cuaca</span></div>
+        <div class="proj-cat">Studio WebGIS Intertidal &amp; Proyeksi SVM (2019–2030)</div>
+        <div class="proj-h">MangroveUjungKulon — WebGIS Intertidal GMW v3.0 &amp; ECI</div>
+        <p class="proj-p">Studio WebGIS layar penuh yang mengunci pemetaan sabuk mangrove intertidal tervalidasi <strong>Global Mangrove Watch v3.0 (1.655,6 ha, 120 poligon asli)</strong> dengan proyeksi SVM 2030 (<strong>1.847,6 ha / +11,6%</strong>), tirai perbandingan <em>swipe-map</em> 2019 vs 2030, indeks kapasitas ekologis <strong>ECI_mangrove 0,817</strong>, skenario kebijakan CONS_MGMT (<strong>0,865 / +5,2%</strong>), serta atlas spasial HD format Q1 BRIN.</p>
+        <div class="proj-stack"><span class="ptag">Leaflet.js</span><span class="ptag">Sentinel-2 &amp; GMW v3.0</span><span class="ptag">SVM &amp; ECI BRIN</span><span class="ptag">GeoJSON</span><span class="ptag">Chart.js</span><span class="ptag">Vercel</span></div>
         <div class="proj-links">
-          <!-- GANTI URL DI BAWAH INI -->
-          <a href="https://maritim-cerdass.vercel.app/" class="proj-link-btn" target="_blank" rel="noopener">
-            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Lihat Website BMKG
-          </a>
-          <a href="https://maritim-cerdass.vercel.app/" class="proj-link-btn secondary" target="_blank" rel="noopener">
-            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
-            Buku Digital
-          </a>
+          <a href="https://mangroveprediksi-six.vercel.app/" class="proj-link-btn" target="_blank" rel="noopener">Buka WebGIS Live &nearr;</a>
+          <a href="https://github.com/Fadli-byte/Prediksi-mangrove" class="proj-link-btn secondary" target="_blank" rel="noopener">GitHub Repository &nearr;</a>
         </div>
       </div>
-      <div class="proj-dt">Agustus 2025</div>
+      <div class="proj-dt">Desember 2026<br>1.655,6 &rarr; 1.847,6 ha</div>
     </div>
-    <div class="gallery g-l3">
-      <div class="gi cs2"><img class="gallery-img" src="1.png" alt="Screenshot Website BMKG" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1504608524841-42584120d693?w=900&q=80'"><div class="gi-cap">Screenshot Website BMKG</div></div>
-      <div class="gi"><img class="gallery-img" src="2.png" alt="Buku Digital" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?w=400&q=80'"><div class="gi-cap">Tampilan</div></div>
-      <div class="gi"><img class="gallery-img" src="3.png" alt="Data Cuaca" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1511497584788-876760111969?w=400&q=80'"><div class="gi-cap">Video Interaktif</div></div>
-      <div class="gi"><img class="gallery-img" src="4.png" alt="Grafik Iklim" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1580193769210-b8d1c049a7d9?w=400&q=80'"><div class="gi-cap">Quiz</div></div>
-      <div class="gi"><img class="gallery-img" src="5.png" alt="Peta Cuaca" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1553949285-1ebf35c30541?w=400&q=80'"><div class="gi-cap">Quiz BMKG</div></div>
-      <div class="gi"><img class="gallery-img" src="6.png" alt="Radar" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1589558765087-f19f0f8d9c91?w=400&q=80'"><div class="gi-cap">Keunggulan</div></div>
-      <div class="gi"><img class="gallery-img" src="7.png" alt="Analisis" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1470115636492-6d2b56f9146d?w=400&q=80'"><div class="gi-cap">Pemandu</div></div>
-      <div class="gi"><img class="gallery-img" src="8.png" alt="Satelit" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1501854140801-50d01698950b?w=400&q=80'"><div class="gi-cap">Buku Interaktif</div></div>
-      <div class="gi"><img class="gallery-img" src="9.png" alt="Interaktif" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1543716091-a840c05249ec?w=400&q=80'"><div class="gi-cap">Tampilan Buku Interaktif</div></div>
-      <div class="gi"><img class="gallery-img" src="10.png" alt="Peringatan Dini" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1468818438311-4bab781ab9b8?w=400&q=80'"><div class="gi-cap">AI</div></div>
+    <div class="gallery g-bento-4">
+      <div class="gi rs2 contain"><img class="gallery-img" src="assets/proj_mangrove_poster.jpg" alt="Poster Showcase WebGIS MangroveUjungKulon 2019-2030"><div class="gi-cap">Poster Showcase — Studio WebGIS MangroveUjungKulon</div></div>
+      <div class="gi cs2 contain"><img class="gallery-img" src="assets/proj_mangrove_atlas.jpg" alt="Atlas Spasial Distribusi & Proyeksi Mangrove Intertidal TNUK 2019-2030"><div class="gi-cap">Atlas Spasial Distribusi &amp; Proyeksi Mangrove 2019–2030 (GMW v3.0)</div></div>
+      <div class="gi contain"><img class="gallery-img" src="assets/proj_mangrove_eci.jpg" alt="Atlas Indeks ECI Mangrove Intertidal TNUK 2019-2030"><div class="gi-cap">Atlas Indeks Kapasitas Ekologis (ECI_mangrove 0,817)</div></div>
+      <div class="gi contain"><img class="gallery-img" src="assets/proj_mangrove_scen.jpg" alt="Perbandingan Skenario Kebijakan BAU vs MOD vs CONS 2030"><div class="gi-cap">Skenario Kebijakan 2030 (CONS_MGMT 0,865 vs BAU 0,686)</div></div>
     </div>
   </div>
 
-  <!-- ============================================================
-       TAB 4 — PETA KERANG HIJAU
-       Screenshot → ss_kerang_main.jpg dst
-       ============================================================ -->
+  <!-- TAB 4: SEANERGY PULAU TUNDA -->
   <div class="ppanel" id="pp4">
     <div class="proj-meta">
       <div>
-        <div class="proj-cat">GIS &amp; Analisis Spasial</div>
-        <div class="proj-h">Peta Zona Potensial Budidaya Kerang Hijau — Pesisir Sumur</div>
-        <p class="proj-p">Mengolah data spasial untuk pemetaan zona potensial budidaya kerang hijau di Pesisir Sumur, Kab. Pandeglang, Banten. Visualisasi menggunakan ArcGIS dan GEE untuk mendukung aquaculture berkelanjutan.</p>
-        <div class="proj-stack"><span class="ptag">ArcGIS</span><span class="ptag">Google Earth Engine</span><span class="ptag">Python</span><span class="ptag">Spatial Analysis</span></div>
+        <div class="proj-cat">Portal WebGIS Temporal &amp; AI Ekosistem Laut · Pulau Tunda</div>
+        <div class="proj-h">SeaNergy Pulau Tunda — 21 Layer Spasial &amp; AI Kelautan</div>
+        <p class="proj-p">Platform pemantauan dan prediksi ekosistem laut Pulau Tunda (2019–2030) dengan <strong>21 layer spasial temporal</strong> (mangrove SAVI 5 kelas 60,67 ha, padang lamun, terumbu karang, &amp; ZPI), ekspor GeoJSON/KML, integrasi cuaca live Open-Meteo, <strong>Kamera Ikan AI</strong> (deteksi kesegaran &amp; spesies), <strong>BADU AI Chatbot (Gemini AI)</strong>, panel admin CMS penuh (Neon Postgres + Vercel Blob), dan Buku Digital Edisi Revisi.</p>
+        <div class="proj-stack"><span class="ptag">Express.js / Node.js</span><span class="ptag">Leaflet.js</span><span class="ptag">Gemini AI</span><span class="ptag">Neon Postgres</span><span class="ptag">Chart.js</span><span class="ptag">Open-Meteo</span></div>
         <div class="proj-links">
-          <a href="#" class="proj-link-btn proj-link-placeholder" aria-disabled="true">
-            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg>
-            Lihat Peta
-          </a>
-          <span class="proj-link-note">https://drive.google.com/drive/folders/1nkdg80OiT__1s6GrLDuSGAJFXG2vcIyl</span>
+          <a href="https://seanergy-pulau-tunda.vercel.app/" class="proj-link-btn" target="_blank" rel="noopener">Buka Website Live &nearr;</a>
+          <a href="https://heyzine.com/flip-book/f733b9832b.html" class="proj-link-btn secondary" target="_blank" rel="noopener">Baca E-Book Flipbook &nearr;</a>
         </div>
       </div>
-      <div class="proj-dt">Desember 2025</div>
+      <div class="proj-dt">Desember 2026<br>21 Layer · 4 Modul AI</div>
     </div>
-    <div class="gallery g-l4">
-      <div class="gi rs2"><img class="gallery-img" src="zpi1.png" alt="Peta Kerang Hijau ArcGIS" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1583212292454-1fe6229603b7?w=900&q=80'"><div class="gi-cap">Peta Zona Kerang Hijau — ArcGIS</div></div>
-      <div class="gi"><img class="gallery-img" src="zpb23.png" alt="Pesisir Sumur" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1559494007-9f5847c49d94?w=500&q=80'"><div class="gi-cap">Pesisir Sumur</div></div>
-      <div class="gi"><img class="gallery-img" src="spl.png" alt="Citra Satelit" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=500&q=80'"><div class="gi-cap">Citra Satelit</div></div>
-      <div class="gi"><img class="gallery-img" src="klorofil.png" alt="GEE Analysis" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1532274402911-5a369e4c4bb5?w=500&q=80'"><div class="gi-cap">GEE Analysis</div></div>
-      <div class="gi"><img class="gallery-img" src="Luasan.png" alt="Hasil Zonasi" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1611270629569-8b357cb88da9?w=500&q=80'"><div class="gi-cap">Hasil Zonasi</div></div>
+    <div class="gallery g-bento-6">
+      <div class="gi rs2 contain"><img class="gallery-img" src="assets/proj_seanergy_poster.jpg" alt="Poster Showcase SeaNergy Pulau Tunda 2019-2030"><div class="gi-cap">Poster Showcase — SeaNergy Pulau Tunda (WebGIS + AI)</div></div>
+      <div class="gi"><img class="gallery-img" src="mangrove.png" alt="Peta Temporal Mangrove Lamun Terumbu Karang Pulau Tunda"><div class="gi-cap">Peta Temporal Mangrove, Lamun &amp; Terumbu Karang</div></div>
+      <div class="gi"><img class="gallery-img" src="prediksi.png" alt="Modul Prediksi Ekosistem Pulau Tunda 2019-2030"><div class="gi-cap">Grafik Prediksi Ekosistem 2019–2030</div></div>
+      <div class="gi"><img class="gallery-img" src="kamera.png" alt="Kamera Ikan AI Detector Pulau Tunda"><div class="gi-cap">Kamera Ikan AI — Deteksi Kesegaran &amp; Spesies</div></div>
+      <div class="gi"><img class="gallery-img" src="ai.png" alt="BADU AI Chatbot Kelautan"><div class="gi-cap">BADU AI Chatbot — Asisten Ekosistem Pulau Tunda</div></div>
     </div>
   </div>
 
+  <!-- TAB 5: SUARANELAYAN -->
+  <div class="ppanel" id="pp5">
+    <div class="proj-meta">
+      <div>
+        <div class="proj-cat">WebGIS NLP, Ethical Web Scraping &amp; Data Mining Kelautan</div>
+        <div class="proj-h">SuaraNelayan — Pemetaan Sentimen Nelayan &amp; Zona WPPNRI</div>
+        <p class="proj-p">Platform analitik sentimen kebijakan kelautan dengan pipeline NLP Bahasa Indonesia (negasi, slang &amp; stemming), klasifikasi hibrida <strong>ABSA 6 aspek kebijakan</strong> (InSet Lexicon + TF-IDF Naive Bayes — evaluasi 5-Fold CV mencapai <strong>91,7% akurasi &amp; 87,7% Macro-F1</strong>), <em>ethical live RSS scraper</em> patuh <code>robots.txt</code> (5 media nasional resmi), serta WebGIS batimetri laut &amp; <strong>8 zona WPPNRI</strong>.</p>
+        <div class="proj-stack"><span class="ptag">Node.js Serverless</span><span class="ptag">NLP &amp; ABSA</span><span class="ptag">InSet + Naive Bayes</span><span class="ptag">Leaflet WebGIS</span><span class="ptag">Ethical RSS</span><span class="ptag">Chart.js</span></div>
+        <div class="proj-links">
+          <a href="https://uas-daming-green.vercel.app/" class="proj-link-btn" target="_blank" rel="noopener">Buka Aplikasi Live &nearr;</a>
+        </div>
+      </div>
+      <div class="proj-dt">Desember 2026<br>91,7% CV Accuracy</div>
+    </div>
+    <div class="gallery g-bento-4">
+      <div class="gi rs2 contain"><img class="gallery-img" src="assets/proj_suara_poster.jpg" alt="Poster Showcase SuaraNelayan WebGIS Analisis Sentimen Nelayan"><div class="gi-cap">Poster Showcase — SuaraNelayan WebGIS &amp; NLP</div></div>
+      <div class="gi cs2 contain"><img class="gallery-img" src="assets/proj_suara_map.jpg" alt="Peta WebGIS Batimetri Esri Ocean dan 8 Zona WPPNRI"><div class="gi-cap">WebGIS Batimetri Laut &amp; Distribusi Sentimen 8 Zona WPPNRI</div></div>
+      <div class="gi contain"><img class="gallery-img" src="assets/proj_suara_absa.jpg" alt="Dashboard ABSA 6 Aspek Kebijakan Kelautan"><div class="gi-cap">Dashboard ABSA 6 Aspek Kebijakan Kelautan</div></div>
+      <div class="gi contain"><img class="gallery-img" src="assets/proj_suara_scraper.jpg" alt="Ethical Live RSS Scraper patuh robots.txt 5 Media Nasional"><div class="gi-cap">Ethical Live RSS Scraper &amp; Audit robots.txt (5 Media)</div></div>
+    </div>
+  </div>
 
+  <!-- TAB 6: 2 APLIKASI HKI KEMENKUM RI -->
+  <div class="ppanel" id="pp6">
+    <div class="proj-meta">
+      <div>
+        <div class="proj-cat">2 Program Komputer Terdaftar HKI Kementerian Hukum RI (DJKI)</div>
+        <div class="proj-h">Global-Lit Bridge (3 Negara) &amp; Predictive WebGIS Literasi SD</div>
+        <p class="proj-p">Dua sistem produksi resmi yang tercatat sebagai Hak Kekayaan Intelektual Program Komputer pada 11 November 2026: <strong>(1) Global-Lit Bridge (No. 001612817)</strong> — platform LMS literasi budaya kolaborasi lintas negara Indonesia, Thailand, &amp; Australia dengan 15+ modul trilingual; serta <strong>(2) WebGIS Prediktif Literasi SD (No. 001612795)</strong> — pemetaan spasial &amp; analitik prediktif literasi SD Kota Serang berbasis Leaflet.js &amp; Esri Satellite.</p>
+        <div class="proj-stack"><span class="ptag">HKI 001612817</span><span class="ptag">HKI 001612795</span><span class="ptag">Leaflet.js &amp; QGIS</span><span class="ptag">Full-Stack LMS</span><span class="ptag">EPSG:4326</span></div>
+        <div class="proj-links">
+          <a href="https://global-lit-brigde.com/" class="proj-link-btn" target="_blank" rel="noopener">Global-Lit Bridge &nearr;</a>
+          <a href="https://literasi-sd.com/" class="proj-link-btn" target="_blank" rel="noopener">WebGIS Literasi SD &nearr;</a>
+          <a href="https://drive.google.com/file/d/1SOGn-RANsDWxTsBq3ehEXJjNvtjPjdOo/view?usp=sharing" class="proj-link-btn secondary" target="_blank" rel="noopener">HKI #1 &nearr;</a>
+          <a href="https://drive.google.com/file/d/1ZaZYWCZYYra8rueGWLWjNpn5GNa7zJe-/view?usp=sharing" class="proj-link-btn secondary" target="_blank" rel="noopener">HKI #2 &nearr;</a>
+        </div>
+      </div>
+      <div class="proj-dt">11 November 2026<br>DJKI Kemenkum RI</div>
+    </div>
+    <div class="gallery g-bento-6">
+      <div class="gi cs2 contain"><img class="gallery-img" src="assets/proj_glb.jpg" alt="Tampilan Live Global-Lit Bridge LMS 3 Negara"><div class="gi-cap">Global-Lit Bridge — LMS Kolaborasi Indonesia, Thailand &amp; Australia</div></div>
+      <div class="gi contain"><img class="gallery-img" src="assets/hki_glb.jpg" alt="Sertifikat HKI Global-Lit Bridge No. 001612817"><div class="gi-cap">Sertifikat HKI #1 — No. 001612817</div></div>
+      <div class="gi contain"><img class="gallery-img" src="assets/proj_lit_d.jpg" alt="Tampilan Desktop Predictive WebGIS Literasi SD Kota Serang"><div class="gi-cap">Predictive WebGIS Literasi SD (Desktop — Esri Satellite)</div></div>
+      <div class="gi contain"><img class="gallery-img" src="assets/proj_lit_m.jpg" alt="Tampilan Mobile Responsive WebGIS Literasi SD"><div class="gi-cap">WebGIS Literasi SD (Mobile Responsive)</div></div>
+      <div class="gi contain"><img class="gallery-img" src="assets/hki_lit.jpg" alt="Sertifikat HKI WebGIS Literasi SD No. 001612795"><div class="gi-cap">Sertifikat HKI #2 — No. 001612795</div></div>
+    </div>
+  </div>
+
+  <!-- TAB 7: BODYWISE (MSIB VINIX7) & TNUK CONSERVATION (JUARA 1 ASIK IV) -->
+  <div class="ppanel" id="pp7">
+    <div class="proj-meta">
+      <div>
+        <div class="proj-cat">Full-Stack Product Delivery (MSIB Vinix7) &amp; Juara 1 ASIK IV</div>
+        <div class="proj-h">BodyWise Web App (96% Usability) &amp; Konservasi TN Ujung Kulon</div>
+        <p class="proj-p"><strong>BodyWise (MSIB Batch 5 PT Vinix Seven Aurum)</strong> — aplikasi web kesehatan responsif Dark/Light Mode, autentikasi JWT, tracking nutrisi/latihan, chatbot, &amp; pengujian REST API Postman dengan skor usability 96%. Dipadukan dengan <strong>Platform Konservasi Taman Nasional Ujung Kulon</strong> peraih <strong>Juara 1 ASIK IV 2024</strong> untuk edukasi &amp; pemantauan temporal terumbu karang, mangrove, lamun, &amp; fauna endemik.</p>
+        <div class="proj-stack"><span class="ptag">Figma Design System</span><span class="ptag">JavaScript &amp; JWT</span><span class="ptag">REST API Postman</span><span class="ptag">WebGIS TNUK</span><span class="ptag">Vercel</span></div>
+        <div class="proj-links">
+          <a href="https://body-wise-eta.vercel.app/" class="proj-link-btn" target="_blank" rel="noopener">Live App BodyWise &nearr;</a>
+          <a href="https://body-wise-backend-rho.vercel.app/" class="proj-link-btn secondary" target="_blank" rel="noopener">BodyWise Fullstack &nearr;</a>
+          <a href="https://konservasi-ujung-kulon.vercel.app/" class="proj-link-btn secondary" target="_blank" rel="noopener">Live Web TNUK (ASIK IV) &nearr;</a>
+        </div>
+      </div>
+      <div class="proj-dt">2024 – 2026<br>96% Usability · Juara 1</div>
+    </div>
+    <div class="gallery g-bento-6">
+      <div class="gi contain"><img class="gallery-img" src="assets/proj_body_dark.jpg" alt="BodyWise Responsive Web App Dark Mode UI"><div class="gi-cap">BodyWise — Dark Mode Dashboard &amp; Tracking</div></div>
+      <div class="gi contain"><img class="gallery-img" src="assets/proj_body_auth.jpg" alt="BodyWise Onboarding & Autentikasi JWT"><div class="gi-cap">BodyWise — Onboarding &amp; Autentikasi JWT</div></div>
+      <div class="gi contain"><img class="gallery-img" src="assets/proj_body_ut.jpg" alt="Hasil Pengujian Usability Testing BodyWise Skor 96%"><div class="gi-cap">BodyWise — Evaluasi Usability Testing (Skor 96%)</div></div>
+      <div class="gi"><img class="gallery-img" src="home.png" alt="Portal Konservasi Taman Nasional Ujung Kulon Juara 1 ASIK IV"><div class="gi-cap">Portal Konservasi TNUK (Juara 1 ASIK IV)</div></div>
+      <div class="gi"><img class="gallery-img" src="ekosistem.png" alt="Modul Pemantauan Ekosistem Pesisir TNUK"><div class="gi-cap">Modul Pemantauan Ekosistem Pesisir TNUK</div></div>
+      <div class="gi"><img class="gallery-img" src="tkarang.png" alt="Data Temporal Terumbu Karang TNUK"><div class="gi-cap">Data Temporal Terumbu Karang &amp; Biodiversitas</div></div>
+    </div>
+  </div>
+
+  <!-- TAB 8: GIS KERANG HIJAU SUMUR & MAYANGAN -->
+  <div class="ppanel" id="pp8">
+    <div class="proj-meta">
+      <div>
+        <div class="proj-cat">Kartografi Digital, Analisis Spasial &amp; Sistem Enterprise</div>
+        <div class="proj-h">Pemetaan Genangan Mayangan (2015–2026) &amp; GIS Kerang Hijau Sumur</div>
+        <p class="proj-p">Analisis spasial multitemporal genangan pesisir <strong>Mayangan, Kab. Subang (2015–2026: 6.218 ha &rarr; 6.581 ha)</strong> berbasis Sentinel-2, Landsat &amp; Copernicus DEM; pemetaan <strong>Zona Potensial Budidaya Kerang Hijau &amp; Ikan Teri</strong> di Pesisir Sumur, Pandeglang (SPL, Klorofil-a, &amp; GEE); serta rekayasa alur persetujuan <strong>Sistem ILCP PT KPC</strong> (PostgreSQL &amp; ASP.NET MVC).</p>
+        <div class="proj-stack"><span class="ptag">ArcGIS Pro</span><span class="ptag">QGIS</span><span class="ptag">Google Earth Engine</span><span class="ptag">Copernicus DEM</span><span class="ptag">PostgreSQL</span></div>
+        <div class="proj-links">
+          <a href="https://drive.google.com/drive/folders/1nkdg80OiT__1s6GrLDuSGAJFXG2vcIyl" class="proj-link-btn" target="_blank" rel="noopener">Lihat Koleksi Peta GIS &nearr;</a>
+          <a href="https://drive.google.com/file/d/1b01RwRp0Q7-8KWx3COpFUtCw8Z_opx1J/view?usp=sharing" class="proj-link-btn secondary" target="_blank" rel="noopener">Deck Portofolio Data &nearr;</a>
+        </div>
+      </div>
+      <div class="proj-dt">2025 – 2026<br>GIS &amp; Spatial Analytics</div>
+    </div>
+    <div class="gallery g-bento-6">
+      <div class="gi cs2 contain"><img class="gallery-img" src="assets/res_mayangan.jpg" alt="Layout Perbandingan Genangan Pesisir Mayangan 2015-2026"><div class="gi-cap">Genangan Pesisir Multitemporal Mayangan (2015–2026 · 6.218 &rarr; 6.581 ha)</div></div>
+      <div class="gi contain"><img class="gallery-img" src="zpi1.png" alt="Peta Zona Potensial Kerang Hijau dan Ikan Teri Pesisir Sumur"><div class="gi-cap">Peta Zona Potensial Budidaya — Pesisir Sumur</div></div>
+      <div class="gi contain"><img class="gallery-img" src="spl.png" alt="Peta Suhu Permukaan Laut SPL GEE"><div class="gi-cap">Analisis Suhu Permukaan Laut (SPL)</div></div>
+      <div class="gi contain"><img class="gallery-img" src="klorofil.png" alt="Peta Sebaran Klorofil-a Google Earth Engine"><div class="gi-cap">Sebaran Klorofil-a (Google Earth Engine)</div></div>
+      <div class="gi contain"><img class="gallery-img" src="Luasan.png" alt="Hasil Klasifikasi Luasan Kesesuaian Zonasi"><div class="gi-cap">Klasifikasi Luasan Kesesuaian Zonasi</div></div>
+    </div>
+  </div>
 </section>
 
-<!-- ========== LEADERSHIP ========== -->
-<section id="leadership" aria-label="Kepemimpinan">
-  <p class="sec-eyebrow">04 — Leadership</p>
-  <h2 class="sec-title reveal">Kepemimpinan &amp; <span>Organisasi</span></h2>
+<!-- ========== 05 — LEADERSHIP & COMMUNITY IMPACT ========== -->
+<section id="leadership" aria-label="Kepemimpinan dan pengabdian masyarakat">
+  <p class="sec-eyebrow">05 — Leadership &amp; Community Impact</p>
+  <h2 class="sec-title reveal">Kepemimpinan &amp; <span>Dampak Lapangan</span></h2>
+
   <div class="lead-grid">
-    <div class="lead-card reveal"><div class="lc-num">01</div><div class="lc-role">Ketua Umum Dewan Perwakilan</div><div class="lc-org">HIMATASKA – Himpunan Mahasiswa Sistem Informasi Kelautan</div><div class="lc-period">Feb 2025 – Jan 2026</div><div class="lc-detail">Mengoordinasikan 42 anggota dewan dalam fungsi legislasi, pengawasan, dan aspirasi. Memimpin pengambilan keputusan strategis organisasi mahasiswa.</div></div>
-    <div class="lead-card reveal reveal-d1"><div class="lc-num">02</div><div class="lc-role">Ketua BURT – Dewan Perwakilan Mahasiswa</div><div class="lc-org">UPI Serang</div><div class="lc-period">Apr 2025 – Sekarang</div><div class="lc-detail">Mengelola administrasi internal dan kebutuhan kelembagaan DPM UPI Serang, memastikan tata kelola berjalan efektif dan transparan.</div></div>
-    <div class="lead-card reveal reveal-d2"><div class="lc-num">03</div><div class="lc-role">Staf Pengabdian Masyarakat / Ketua Pelaksana</div><div class="lc-org">HIMATASKA – Desa Binaan Pulo Panjang</div><div class="lc-period">2024</div><div class="lc-detail">Ketua Pelaksana Desa Binaan di Desa Pulo Panjang. Inovasi Biskuit Ikan, website zona penangkapan ikan, dan penanaman 700+ bibit mangrove bersama warga.</div></div>
-    <div class="lead-card reveal reveal-d3"><div class="lc-num">04</div><div class="lc-role">Asisten Dosen &amp; Asisten Praktikum</div><div class="lc-org">Sistem Informasi Kelautan, UPI Serang</div><div class="lc-period">Sep 2025 – Jan 2026</div><div class="lc-detail">Menyusun RPS dan materi kuliah Pengindraan Jauh. Membimbing 80+ mahasiswa dalam praktikum GIS menggunakan ArcGIS dan Google Earth Engine.</div></div>
+    <div class="lead-card reveal">
+      <div class="lc-num">01</div>
+      <div class="lc-role">Ketua Umum — Dewan Perwakilan HIMATASKA</div>
+      <div class="lc-org">Parlemen Dhanadyaksa · Prodi Sistem Informasi Kelautan UPI Serang</div>
+      <div class="lc-period">2025 – 2026 · SK No. B-372/UN40.C5/KM.04.01/2025</div>
+      <div class="lc-detail">Memimpin <strong>42 anggota dewan legislatif</strong> dan mengawal kinerja <strong>80 pengurus badan eksekutif</strong> dalam sidang pleno, perumusan kebijakan strategis, audit organisasi, dan akuntabilitas program kerja.</div>
+    </div>
+    <div class="lead-card reveal reveal-d1">
+      <div class="lc-num">02</div>
+      <div class="lc-role">Ketua Biro Rumah Tangga &amp; Logistik (BURT)</div>
+      <div class="lc-org">Dewan Perwakilan Mahasiswa (DPM) UPI Kampus Serang</div>
+      <div class="lc-period">April 2025 – September 2026</div>
+      <div class="lc-detail">Mengelola inventaris kelembagaan, tata kelola fasilitas, dan dukungan logistik lintas divisi bagi <strong>100+ anggota aktif</strong> serta 5–10 kegiatan strategis kampus setiap semester.</div>
+    </div>
+    <div class="lead-card reveal reveal-d2">
+      <div class="lc-num">03</div>
+      <div class="lc-role">Ketua Pelaksana Desa Binaan &amp; Tim Hibah PPK Ormawa</div>
+      <div class="lc-org">DIMAS HIMATASKA UPI · Kolaborasi TNI AL (LANAL Banten) &amp; Kemdiktisaintek RI</div>
+      <div class="lc-period">Desember 2024 (Pulo Panjang) &amp; Jul – Nov 2025 (Desa Domas)</div>
+      <div class="lc-detail">Memimpin 40+ relawan &amp; personel LANAL Banten menanam <strong>700+ bibit mangrove</strong> serta memberdayakan 50+ warga pesisir Pulau Panjang; selanjutnya tergabung dalam <strong>Tim Penerima Hibah Nasional PPK Ormawa</strong> di Desa Domas, Kab. Serang.</div>
+    </div>
+    <div class="lead-card reveal reveal-d3">
+      <div class="lc-num">04</div>
+      <div class="lc-role">Asisten Dosen, Praktikum &amp; Koordinator Survei Mangrove</div>
+      <div class="lc-org">Program Studi Sistem Informasi Kelautan, UPI Kampus Serang</div>
+      <div class="lc-period">September 2025 – Desember 2026</div>
+      <div class="lc-detail">Membimbing <strong>150+ mahasiswa</strong> pada praktikum Penginderaan Jauh &amp; Sumberdaya Pesisir (ArcGIS Pro, QGIS, GEE) dan mengoordinasikan <strong>15+ personel</strong> pada survei lapangan validasi ekosistem mangrove.</div>
+    </div>
+  </div>
+
+  <div class="lead-gallery reveal">
+    <div class="gi"><img class="gallery-img" src="assets/lead_mangrove.jpg" alt="Penanaman 700+ Bibit Mangrove Desa Binaan Pulau Panjang"><div class="gi-cap">700+ Mangrove · Pulau Panjang</div></div>
+    <div class="gi"><img class="gallery-img" src="assets/lead_podium.jpg" alt="Sambutan Ketua Umum Dewan Perwakilan HIMATASKA di Podium UPI Serang"><div class="gi-cap">Sambutan Ketua Umum DP HIMATASKA</div></div>
+    <div class="gi"><img class="gallery-img" src="assets/lead_pleno.jpg" alt="Sidang Pleno Parlemen Dhanadyaksa HIMATASKA"><div class="gi-cap">Sidang Pleno Parlemen Dhanadyaksa</div></div>
+    <div class="gi"><img class="gallery-img" src="assets/lead_plakat.jpg" alt="Penyerahan Plakat Penghargaan Desa Binaan Pulo Panjang"><div class="gi-cap">Apresiasi Desa Binaan Pulo Panjang</div></div>
+    <div class="gi"><img class="gallery-img" src="assets/lead_tni.jpg" alt="Kolaborasi Pengabdian Pesisir bersama TNI AL LANAL Banten"><div class="gi-cap">Sinergi bersama TNI AL LANAL Banten</div></div>
   </div>
 </section>
 
-<!-- ========== CONTACT ========== -->
+<!-- ========== 06 — CURRICULUM VITAE ========== -->
+<section id="cv-section" aria-label="Curriculum Vitae terbaru">
+  <p class="sec-eyebrow">06 — Curriculum Vitae (Updated Dec 2026)</p>
+  <h2 class="sec-title reveal">Curriculum <span>Vitae</span></h2>
+
+  <div class="cv-toolbar reveal">
+    <div class="cv-mode-tabs" role="tablist" aria-label="Mode tampilan CV">
+      <button class="cv-tab-btn active" data-mode="preview" type="button">Pratinjau Cepat HD (2 Hal.)</button>
+      <button class="cv-tab-btn" data-mode="pdf" type="button">PDF Interaktif (50 Link Aktif)</button>
+    </div>
+    <div class="cv-top-actions">
+      <a href="CV-Fadli-Kurnia-Ramadhan-2026.pdf" download="CV-Fadli-Kurnia-Ramadhan-2026.pdf" class="cv-btn primary">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download CV (ID)
+      </a>
+      <a href="CV-Fadli-Kurnia-Ramadhan-EN-2026.pdf" download="CV-Fadli-Kurnia-Ramadhan-EN-2026.pdf" class="cv-btn">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download CV (EN)
+      </a>
+      <a href="CV-Fadli-Kurnia-Ramadhan-2026.pdf" target="_blank" rel="noopener" class="cv-btn">Buka PDF di Tab Baru &nearr;</a>
+    </div>
+  </div>
+
+  <div class="cv-viewer-wrap">
+    <div>
+      <div class="cv-pages-grid" id="cvPagesGrid">
+        <div class="cv-page-card">
+          <img src="assets/cv-page-1.jpg" alt="CV Fadli Kurnia Ramadhan S.Si. Halaman 1 — Profil, Pendidikan IPK 3.93, & Pengalaman BRIN/Vinix7/Gandasari" loading="lazy">
+          <span class="cv-page-tag">Halaman 1 / 2 · Klik untuk Zoom</span>
+        </div>
+        <div class="cv-page-card">
+          <img src="assets/cv-page-2.jpg" alt="CV Fadli Kurnia Ramadhan S.Si. Halaman 2 — Proyek Live, 3 HKI, 3 Publikasi, BNSP AI, CAIE & Organisasi" loading="lazy">
+          <span class="cv-page-tag">Halaman 2 / 2 · Klik untuk Zoom</span>
+        </div>
+      </div>
+      <iframe id="cvPdfFrame" class="cv-pdf-frame" title="CV Interaktif Fadli Kurnia Ramadhan S.Si. (PDF)"></iframe>
+    </div>
+
+    <aside class="cv-info-panel reveal">
+      <div class="cv-info-title">Fadli Kurnia<br>Ramadhan, S.Si.</div>
+      <div class="cv-info-sub">Diperbarui Desember 2026 · 2 Halaman · 50 Hyperlink HR</div>
+      <ul class="cv-info-list">
+        <li><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><span>S.Si. Sistem Informasi Kelautan UPI · Lulus Cepat 3,5 Thn</span></li>
+        <li><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>IPK 3,93 / 4,00 (Sangat Memuaskan)</span></li>
+        <li><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg><span>BNSP Applied AI (Kompeten), CAIE &amp; 5&times; Altair RapidMiner</span></li>
+        <li><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>3 HKI Kemenkum RI &amp; 3 Penulis Pertama (Q2 &amp; SINTA)</span></li>
+        <li><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg><span>BRIN (95,00), PT Gandasari (93), Vinix7 MSIB, Asdos 150+ Mhs</span></li>
+        <li><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>fkr28572@gmail.com · (+62) 858-1760-6440</span></li>
+      </ul>
+      <a href="CV-Fadli-Kurnia-Ramadhan-2026.pdf" download="CV-Fadli-Kurnia-Ramadhan-2026.pdf" class="cv-download-btn">Download CV Indonesia (PDF)</a>
+      <a href="CV-Fadli-Kurnia-Ramadhan-EN-2026.pdf" download="CV-Fadli-Kurnia-Ramadhan-EN-2026.pdf" class="cv-download-btn outline">Download CV English (PDF)</a>
+      <a href="https://drive.google.com/drive/folders/1v0mV5YsKgWfO-NNMh4nKTpLNmVF5-ewD?usp=sharing" target="_blank" rel="noopener" class="cv-download-btn outline">Folder Bukti &amp; Sertifikat HR &nearr;</a>
+      <a href="https://www.linkedin.com/in/fadli-kurnia-6515952ab" target="_blank" rel="noopener" class="cv-download-btn outline">Lihat Profil LinkedIn &nearr;</a>
+    </aside>
+  </div>
+</section>
+
+<!-- ========== 07 — CONTACT ========== -->
 <section id="contact" aria-label="Kontak">
-  <p class="sec-eyebrow" style="color:var(--r);">05 — Contact</p>
+  <p class="sec-eyebrow">07 — Contact</p>
   <div class="contact-inner">
     <div>
       <h2 class="contact-title reveal">Mari Kita<br><span>Berkolaborasi</span></h2>
-      <p class="contact-sub reveal">Terbuka untuk peluang magang, kerja penuh waktu, dan proyek kolaboratif yang berdampak.</p>
-      <a href="mailto:fadli04@upi.edu" class="contact-email reveal magnetic-btn">fadli04@upi.edu</a>
+      <p class="contact-sub reveal">Siap berkontribusi penuh waktu (Onsite, Hybrid, maupun Remote) untuk posisi GIS &amp; Remote Sensing Specialist, Data/AI Analyst, WebGIS Developer, dan Management Trainee.</p>
+      <a href="mailto:fkr28572@gmail.com" class="contact-email reveal">fkr28572@gmail.com</a>
       <div class="contact-socials reveal">
-        <a href="https://linkedin.com/in/fadli-kurnia-8515952ab" class="csoc" target="_blank" rel="noopener"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>LinkedIn</a>
+        <a href="https://www.linkedin.com/in/fadli-kurnia-6515952ab" class="csoc" target="_blank" rel="noopener"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>LinkedIn</a>
         <a href="https://github.com/Fadli-byte" class="csoc" target="_blank" rel="noopener"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>GitHub</a>
-        <a href="tel:085817806440" class="csoc"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 12a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1.18h3a2 2 0 012 1.72 12.05 12.05 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.05 12.05 0 002.81.7A2 2 0 0122 16.92z"/></svg>0858-1780-6440</a>
+        <a href="tel:+6285817606440" class="csoc"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 12a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1.18h3a2 2 0 012 1.72 12.05 12.05 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.05 12.05 0 002.81.7A2 2 0 0122 16.92z"/></svg>0858-1760-6440</a>
+        <a href="mailto:fadli04@upi.edu" class="csoc"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>fadli04@upi.edu</a>
       </div>
     </div>
-    <div class="cinfo-card reveal">
-      <div class="cinfo-head">Informasi Kontak</div>
-      <div class="cinfo-row"><div class="cinfo-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="cinfo-label">Email</div><div class="cinfo-val"><a href="mailto:fadli04@upi.edu">fadli04@upi.edu</a></div></div></div>
-      <div class="cinfo-row"><div class="cinfo-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 12a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1.18h3a2 2 0 012 1.72 12.05 12.05 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.05 12.05 0 002.81.7A2 2 0 0122 16.92z"/></svg></div><div><div class="cinfo-label">Telepon</div><div class="cinfo-val">085817806440</div></div></div>
-      <div class="cinfo-row"><div class="cinfo-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="cinfo-label">Lokasi</div><div class="cinfo-val">Serang, Banten / Sukabumi, Jabar</div></div></div>
-      <div class="cinfo-row"><div class="cinfo-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><div><div class="cinfo-label">Universitas</div><div class="cinfo-val">Sistem Informasi Kelautan, UPI</div></div></div>
-      <div class="cinfo-row"><div class="cinfo-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div><div class="cinfo-label">Status</div><div class="cinfo-val" style="color:var(--r);">● Open to Opportunities</div></div></div>
-    </div>
-  </div>
-</section>
 
-<!-- ========== CV SECTION ========== -->
-<section id="cv-section" aria-label="CV dan Resume">
-  <p class="sec-eyebrow">06 — Resume</p>
-  <h2 class="sec-title reveal">Curriculum <span>Vitae</span></h2>
-  <!-- GANTI href dengan nama file CV kamu -->
-  <a href="CV FIKS.pdf" download="Fadli-Kurnia-Ramadhan-CV.pdf" class="cv-btn">
-    <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-    Download PDF
-  </a>
-  <div class="cv-viewer-wrap">
-    <div style="width:100%;">
-      <!-- GANTI src Google Drive dengan link preview CV kamu -->
-      <iframe src="https://drive.google.com/file/d/1KqbLoa_2J6mYIDB577-zMyJl72OwgyHm/preview"
-        class="cv-simple-viewer" style="height:800px;width:100%;border:none;display:block;background:#fff;"
-        title="CV Viewer" aria-label="CV scroll viewer"></iframe>
-    </div>
-    <div class="cv-info-panel">
-      <div class="cv-info-title">Fadli Kurnia<br>Ramadhan</div>
-      <ul class="cv-info-list">
-        <li><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>S1 Sistem Informasi Kelautan, UPI</li>
-        <li><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>IPK 3,90 / 4,00</li>
-        <li><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>Penerima Beasiswa Jenius</li>
-        <li><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>5+ Sertifikasi Profesional</li>
-        <li><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Serang, Banten / Sukabumi</li>
-        <li><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>fadli04@upi.edu</li>
-      </ul>
-      <a href="CV FIKS.pdf" download="Fadli-Kurnia-Ramadhan-CV.pdf" class="cv-download-btn">
-        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Download CV PDF
-      </a>
-      <a href="https://linkedin.com/in/fadli-kurnia-8515952ab" target="_blank" rel="noopener"
-        style="display:flex;align-items:center;gap:.7rem;padding:.8rem 1.4rem;border:1px solid rgba(250,250,247,.12);color:rgba(250,250,247,.55);font-size:10px;letter-spacing:.18em;text-transform:uppercase;justify-content:center;font-family:var(--fb);text-decoration:none;transition:border-color .2s,color .2s;margin-bottom:.8rem;">
-        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-        Lihat LinkedIn
-      </a>
+    <div class="cinfo-card reveal">
+      <div class="cinfo-head">Informasi Kontak &amp; Ketersediaan</div>
+      <div class="cinfo-row"><div class="cinfo-icon"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="cinfo-label">Email</div><div class="cinfo-val"><a href="mailto:fkr28572@gmail.com">fkr28572@gmail.com</a> · <a href="mailto:fadli04@upi.edu">fadli04@upi.edu</a></div></div></div>
+      <div class="cinfo-row"><div class="cinfo-icon"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 12a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1.18h3a2 2 0 012 1.72 12.05 12.05 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.05 12.05 0 002.81.7A2 2 0 0122 16.92z"/></svg></div><div><div class="cinfo-label">Telepon / WhatsApp</div><div class="cinfo-val"><a href="tel:+6285817606440">(+62) 858-1760-6440</a></div></div></div>
+      <div class="cinfo-row"><div class="cinfo-icon"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="cinfo-label">Lokasi</div><div class="cinfo-val">Serang, Banten / Sukabumi, Jawa Barat (Siap Relokasi)</div></div></div>
+      <div class="cinfo-row"><div class="cinfo-icon"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><div><div class="cinfo-label">Pendidikan</div><div class="cinfo-val">Sarjana Sains (S.Si.) Sistem Informasi Kelautan · UPI (IPK 3,93)</div></div></div>
+      <div class="cinfo-row"><div class="cinfo-icon"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div><div class="cinfo-label">Status</div><div class="cinfo-val" style="color:#4ADE80;font-weight:600;">&bull; Fresh Graduate — Ready Immediately (Full-Time)</div></div></div>
     </div>
   </div>
 </section>
@@ -1165,222 +953,69 @@ footer{background:var(--dk);color:rgba(250,250,247,.55);padding:0;}
 <footer>
   <div class="footer-top">
     <div class="footer-col">
-      <div class="footer-logo-big"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--r)"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Fadli<span>.</span></div>
-      <p class="footer-brand-desc">IT / Software &amp; Data Analyst Intern Candidate. Sistem Informasi Kelautan, Universitas Pendidikan Indonesia.</p>
-      <div class="footer-status"><span class="fstatus-dot"></span><span>Tersedia untuk Peluang Baru</span></div>
+      <div class="footer-logo-big"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="color:var(--r2)"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Fadli<span>.</span></div>
+      <p class="footer-brand-desc">Fresh Graduate Sarjana Sains (S.Si.) Sistem Informasi Kelautan UPI — GIS &amp; Remote Sensing, Geospatial AI, Data Analytics, &amp; WebGIS Developer.</p>
+      <div class="footer-status"><span class="fstatus-dot"></span><span>Siap Bekerja · Onsite / Hybrid / Remote</span></div>
       <div class="footer-socials">
-        <a href="https://linkedin.com/in/fadli-kurnia-8515952ab" class="fsoc" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+        <a href="https://www.linkedin.com/in/fadli-kurnia-6515952ab" class="fsoc" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
         <a href="https://github.com/Fadli-byte" class="fsoc" target="_blank" rel="noopener" aria-label="GitHub"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
-        <a href="mailto:fadli04@upi.edu" class="fsoc" aria-label="Email"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
-        <a href="tel:085817806440" class="fsoc" aria-label="Telepon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 12a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1.18h3a2 2 0 012 1.72 12.05 12.05 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.05 12.05 0 002.81.7A2 2 0 0122 16.92z"/></svg></a>
+        <a href="mailto:fkr28572@gmail.com" class="fsoc" aria-label="Email"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+        <a href="tel:+6285817606440" class="fsoc" aria-label="Telepon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 12a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1.18h3a2 2 0 012 1.72 12.05 12.05 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.05 12.05 0 002.81.7A2 2 0 0122 16.92z"/></svg></a>
       </div>
     </div>
+
     <div class="footer-col">
       <div class="footer-col-title">Navigasi</div>
       <ul class="footer-links">
-        <li><a href="#about">Tentang Saya</a></li>
+        <li><a href="#about">Tentang &amp; Pengalaman</a></li>
+        <li><a href="#research">Publikasi &amp; 3 HKI</a></li>
         <li><a href="#skills">Skills &amp; Sertifikasi</a></li>
-        <li><a href="#projects">Proyek</a></li>
+        <li><a href="#projects">8 Proyek Live</a></li>
         <li><a href="#leadership">Kepemimpinan</a></li>
         <li><a href="#cv-section">Curriculum Vitae</a></li>
         <li><a href="#contact">Kontak</a></li>
       </ul>
     </div>
+
     <div class="footer-col">
-      <div class="footer-col-title">Kontak</div>
-      <ul class="footer-links">
-        <li><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:fadli04@upi.edu">fadli04@upi.edu</a></li>
-        <li><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 12a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1.18h3a2 2 0 012 1.72 12.05 12.05 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.05 12.05 0 002.81.7A2 2 0 0122 16.92z"/></svg>085817806440</li>
-        <li><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Serang, Banten / Sukabumi, Jabar</li>
-        <li><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>UPI Serang, Banten</li>
-      </ul>
-      <div style="margin-top:1.5rem;">
-        <div class="footer-col-title">Pendidikan</div>
-        <div class="fedu-item"><div class="fedu-deg">S1 Sistem Informasi Kelautan</div><div class="fedu-uni">Universitas Pendidikan Indonesia</div><div class="fedu-year">2023 – 2027 (Expected) · IPK 3,90</div></div>
-        <div class="fedu-item"><div class="fedu-deg">SMA</div><div class="fedu-uni">SMAN 1 Warungkiara, Sukabumi</div><div class="fedu-year">2020 – 2023</div></div>
+      <div class="footer-col-title">Pendidikan &amp; Kontak</div>
+      <div class="fedu-item">
+        <div class="fedu-deg">Sarjana Sains (S.Si.) Sistem Informasi Kelautan</div>
+        <div class="fedu-uni">Universitas Pendidikan Indonesia (Kampus Serang)</div>
+        <div class="fedu-year">Jun 2023 – Des 2026 (3,5 Thn) · IPK 3,93 / 4,00</div>
       </div>
+      <div class="fedu-item">
+        <div class="fedu-deg">SMA Peminatan MIPA</div>
+        <div class="fedu-uni">SMAN 1 Warungkiara, Sukabumi</div>
+        <div class="fedu-year">2020 – 2023 · Rata-rata 88,13</div>
+      </div>
+      <ul class="footer-links" style="margin-top:1rem;">
+        <li><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:fkr28572@gmail.com">fkr28572@gmail.com</a></li>
+        <li><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 12a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1.18h3a2 2 0 012 1.72 12.05 12.05 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.05 12.05 0 002.81.7A2 2 0 0122 16.92z"/></svg><a href="tel:+6285817606440">(+62) 858-1760-6440</a></li>
+      </ul>
     </div>
+
     <div class="footer-col">
-      <div class="footer-col-title">Lokasi — UPI Serang, Banten</div>
+      <div class="footer-col-title">Lokasi — Serang, Banten</div>
       <div class="footer-map-wrap">
-        <iframe title="Lokasi UPI Serang" width="100%" height="100%" frameborder="0" scrolling="no" loading="lazy"
+        <iframe title="Lokasi UPI Serang" loading="lazy"
           src="https://www.openstreetmap.org/export/embed.html?bbox=106.1303%2C-6.1385%2C106.1703%2C-6.0985&layer=mapnik&marker=-6.1185%2C106.1503"
-          style="border:none;filter:grayscale(30%) contrast(1.1);" aria-label="Peta UPI Serang"></iframe>
+          style="filter:grayscale(25%) contrast(1.08);" aria-label="Peta UPI Serang"></iframe>
         <div class="map-pin-label">
-          <svg width="10" height="10" fill="var(--r)" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+          <svg width="10" height="10" fill="var(--r2)" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
           UPI Serang — Kota Serang, Banten
         </div>
-        <a href="https://www.openstreetmap.org/?mlat=-6.1185&mlon=106.1503#map=15/-6.1185/106.1503" class="map-full-link" target="_blank" rel="noopener">Buka peta lengkap ↗</a>
       </div>
+      <a href="https://www.openstreetmap.org/?mlat=-6.1185&mlon=106.1503#map=15/-6.1185/106.1503" class="map-full-link" target="_blank" rel="noopener">Buka peta lengkap &nearr;</a>
     </div>
   </div>
-  <div class="footer-divider"></div>
   <div class="footer-bottom">
-    <span class="footer-copy">© 2025 Fadli Kurnia Ramadhan. All rights reserved.</span>
-    <span class="footer-made">Dibuat dengan HTML · CSS · JS</span>
-    <a href="mailto:fadli04@upi.edu" class="footer-cta-link">Hubungi Saya →</a>
+    <span>&copy; 2026 Fadli Kurnia Ramadhan, S.Si. All rights reserved.</span>
+    <span>GIS &amp; Remote Sensing · Geospatial AI · WebGIS</span>
+    <a href="mailto:fkr28572@gmail.com" class="footer-cta-link">Hubungi Saya &rarr;</a>
   </div>
 </footer>
 
-<script>
-/* ======================================================
-   CURSOR
-====================================================== */
-const curEl=document.getElementById('cur'),curIn=document.getElementById('cur-inner'),curOut=document.getElementById('cur-outer');
-let mx=0,my=0,ox=0,oy=0;
-const trails=[];
-for(let i=0;i<12;i++){const t=document.createElement('div');t.className='cur-trail';t.style.cssText=`width:${7-i*.45}px;height:${7-i*.45}px;opacity:${.14-i*.011};`;document.body.appendChild(t);trails.push(t);}
-let tPos=Array(12).fill({x:0,y:0});
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;curEl.style.left=mx+'px';curEl.style.top=my+'px';});
-function animC(){ox+=(mx-ox)*.1;oy+=(my-oy)*.1;curOut.style.left=ox+'px';curOut.style.top=oy+'px';tPos=[{x:mx,y:my},...tPos.slice(0,11)];tPos.forEach((p,i)=>{trails[i].style.left=p.x+'px';trails[i].style.top=p.y+'px';});requestAnimationFrame(animC);}
-animC();
-document.querySelectorAll('a,button,.sk-tag,.ptab,.lead-card,.cert-card').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{curOut.style.width='52px';curOut.style.height='52px';curOut.style.opacity='.6';curIn.style.transform='translate(-50%,-50%) scale(1.6)';});
-  el.addEventListener('mouseleave',()=>{curOut.style.width='38px';curOut.style.height='38px';curOut.style.opacity='.35';curIn.style.transform='translate(-50%,-50%) scale(1)';});
-});
-
-/* ======================================================
-   NAV
-====================================================== */
-window.addEventListener('scroll',()=>document.getElementById('mainnav').classList.toggle('scrolled',window.scrollY>60));
-document.getElementById('ham').addEventListener('click',()=>{document.getElementById('mobMenu').classList.add('open');document.getElementById('ham').setAttribute('aria-expanded','true');});
-document.getElementById('mobClose').addEventListener('click',()=>{document.getElementById('mobMenu').classList.remove('open');document.getElementById('ham').setAttribute('aria-expanded','false');});
-document.querySelectorAll('.mob-link').forEach(l=>l.addEventListener('click',()=>{document.getElementById('mobMenu').classList.remove('open');document.getElementById('ham').setAttribute('aria-expanded','false');}));
-
-/* ======================================================
-   HERO NAME REVEAL
-====================================================== */
-document.querySelectorAll('.hero-name .inner').forEach((el,i)=>{
-  el.style.animation=`heroNameIn .95s ${.52+i*.2}s cubic-bezier(.16,1,.3,1) forwards`;
-});
-
-/* ======================================================
-   MAGNETIC BUTTONS
-====================================================== */
-document.querySelectorAll('.magnetic-btn').forEach(b=>{
-  b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.22}px)`;b.style.transition='transform .08s';});
-  b.addEventListener('mouseleave',()=>{b.style.transform='';b.style.transition='transform .5s cubic-bezier(.34,1.56,.64,1)';});
-});
-
-/* ======================================================
-   BLOB MORPHING
-====================================================== */
-const blobEl=document.getElementById('coreBlob');
-const blobPaths=["M54,38 C68,20 88,18 100,28 C112,38 116,55 110,68 C104,81 88,88 72,86 C56,84 42,74 40,61 C38,48 40,56 54,38Z","M58,34 C74,16 94,16 106,28 C118,40 120,62 110,74 C100,86 80,92 64,86 C48,80 36,68 36,55 C36,42 42,52 58,34Z","M48,42 C62,22 84,16 100,30 C116,44 118,66 108,78 C98,90 78,94 62,88 C46,82 34,70 34,56 C34,42 34,62 48,42Z","M56,36 C70,18 92,14 106,28 C120,42 120,64 110,76 C100,88 80,94 64,88 C48,82 36,68 36,55 C36,42 42,54 56,36Z"];
-let blobIdx=0;
-function lerpN(a,b,t){return a+(b-a)*t;}
-function morphBlob(){
-  const from=blobPaths[blobIdx%blobPaths.length];
-  const to=blobPaths[(blobIdx+1)%blobPaths.length];
-  blobIdx++;let start=null;const dur=2800;
-  function step(ts){
-    if(!start)start=ts;
-    const p=Math.min((ts-start)/dur,1);
-    const e=p<.5?4*p*p*p:(p-1)*(2*p-2)*(2*p-2)+1;
-    const na=from.match(/-?[\d.]+/g).map(Number);
-    const nb=to.match(/-?[\d.]+/g).map(Number);
-    let idx2=0;
-    const res=from.replace(/-?[\d.]+/g,()=>lerpN(na[idx2],nb[idx2++],e).toFixed(2));
-    if(blobEl)blobEl.setAttribute('d',res);
-    if(p<1)requestAnimationFrame(step);else setTimeout(morphBlob,600);
-  }
-  requestAnimationFrame(step);
-}
-morphBlob();
-
-/* Parallax */
-window.addEventListener('scroll',()=>{
-  const wrap=document.querySelector('.hero-morph-bg');
-  if(wrap){const sy=Math.min(window.scrollY/600,1);wrap.style.transform=`translateY(calc(-50% + ${sy*70}px))`;wrap.style.opacity=Math.max(.12-sy*.12,0);}
-  const p=document.querySelector('.hero-photo');
-  if(p)p.style.transform=`translateY(${window.scrollY*.25}px)`;
-});
-
-/* ======================================================
-   SCROLL REVEAL
-====================================================== */
-const ro=new IntersectionObserver(es=>{
-  es.forEach(e=>{if(e.isIntersecting){const idx=Array.from(e.target.parentElement.children).indexOf(e.target);setTimeout(()=>e.target.classList.add('vis'),idx*75);ro.unobserve(e.target);}});
-},{threshold:.1});
-document.querySelectorAll('.reveal').forEach(r=>ro.observe(r));
-
-/* ======================================================
-   PROJECT TABS
-====================================================== */
-document.querySelectorAll('.ptab').forEach(tab=>{
-  tab.addEventListener('click',()=>{
-    document.querySelectorAll('.ptab').forEach(t=>{t.classList.remove('on');t.setAttribute('aria-selected','false');});
-    document.querySelectorAll('.ppanel').forEach(p=>p.classList.remove('on'));
-    tab.classList.add('on');tab.setAttribute('aria-selected','true');
-    const target=document.getElementById(tab.dataset.t);if(target)target.classList.add('on');
-  });
-});
-
-/* ======================================================
-   LEAD CARDS 3D TILT
-====================================================== */
-document.querySelectorAll('.lead-card').forEach(c=>{
-  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*9}deg) rotateX(${-y*9}deg)`;c.style.transition='transform .1s';});
-  c.addEventListener('mouseleave',()=>{c.style.transform='';c.style.transition='transform .5s cubic-bezier(.34,1.56,.64,1)';});
-});
-
-/* ======================================================
-   CERT CARD STAGGER REVEAL
-====================================================== */
-document.querySelectorAll('.cert-card').forEach((card,i)=>{
-  card.style.opacity='0';card.style.transform='translateY(18px) scale(.97)';
-  const obs=new IntersectionObserver(entries=>{
-    entries.forEach(e=>{if(e.isIntersecting){setTimeout(()=>{card.style.transition=`opacity .55s ${i*.08}s ease,transform .55s ${i*.08}s cubic-bezier(.16,1,.3,1)`;card.style.opacity='1';card.style.transform='translateY(0) scale(1)';},50);obs.unobserve(e.target);}});
-  },{threshold:.15});
-  obs.observe(card);
-});
-
-/* ======================================================
-   LIGHTBOX GALLERY - MAKE IMAGES CLICKABLE FOR FULL VIEW
-====================================================== */
-(function() {
-  const lightbox = document.getElementById('lightboxModal');
-  const lightboxImg = document.getElementById('lightboxImg');
-  const lightboxInfo = document.getElementById('lightboxInfo');
-  const lightboxClose = document.getElementById('lightboxClose');
-
-// Open lightbox on gallery image click
-  document.querySelectorAll('.gallery-img, .cert-clickable, .cert-img img').forEach(img => {
-    img.addEventListener('click', function(e) {
-      e.preventDefault();
-      lightboxImg.src = this.src;
-      lightboxImg.alt = this.alt;
-      lightboxInfo.textContent = this.alt || 'Full size image';
-      lightbox.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    });
-  });
-
-  // Close lightbox
-  function closeLightbox() {
-    lightbox.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-
-  lightboxClose.addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', function(e) {
-    if (e.target === lightbox) closeLightbox();
-  });
-
-  // ESC key
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape' && lightbox.classList.contains('active')) {
-      closeLightbox();
-    }
-  });
-
-  // Prevent body scroll when open
-  lightbox.addEventListener('transitionend', function(e) {
-    if (!lightbox.classList.contains('active')) {
-      lightboxImg.src = '';
-    }
-  });
-})();
-</script>
+<script src="assets/app.js"></script>
 </body>
 </html>
